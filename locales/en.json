@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "title": "aShell You · ADB, shell and fastboot on Android, no PC needed",
+    "description": "Run ADB, shell and fastboot commands on Android with Shizuku, root, Wi-Fi or USB OTG. Mirror screens, read logcat and flash partitions. Free and open source.",
+    "ogTitle": "aShell You · ADB at your fingertips",
+    "ogDescription": "Shell, ADB and fastboot for Android. Mirror screens, read logcat, flash partitions and move files over Shizuku, root, Wi-Fi or USB OTG. Free and open source.",
+    "ogImageAlt": "aShell You: ADB at your fingertips. The app home screen beside the headline.",
+    "appSubCategory": "Android debugging tool",
+    "operatingSystem": "Android 9.0 or later"
+  },
+  "schema": {
+    "features": {
+      "localAndWirelessAdb": "Run ADB and shell commands with Shizuku, root, basic shell or wireless debugging",
+      "remoteControl": "Control other Android devices over Wi-Fi or USB OTG",
+      "mirroring": "Screen mirroring and control based on scrcpy",
+      "logcat": "Logcat viewer with filter profiles",
+      "fastboot": "Fastboot flashing, wipe and reboot over USB OTG",
+      "sideload": "ADB sideload of OTA packages",
+      "fileBrowser": "ADB file browser with push and pull",
+      "quickTiles": "Quick Settings tiles that run commands",
+      "aiAgent": "AI assistant that runs commands with approval (GitHub build)",
+      "materialYou": "Material You theming with 20 seed colours"
+    }
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "brandAria": "aShell You home",
+    "primaryAria": "Primary",
+    "features": "Features",
+    "tour": "Tour",
+    "download": "Download",
+    "githubAria": "aShell You on GitHub"
+  },
+  "langSwitcher": {
+    "buttonAria": "Change language",
+    "menuAria": "Available languages",
+    "translateCta": "Translate on Crowdin",
+    "promptText": "This page is available in {language}.",
+    "promptSwitch": "Switch",
+    "promptDismiss": "Dismiss language suggestion"
+  },
+  "hero": {
+    "title": "ADB at your *fingertips.*",
+    "lede": "Run shell, ADB and fastboot commands on this phone or any other Android device. Mirror screens, read logs, flash partitions and move files, straight from your pocket.",
+    "downloadApk": "Download APK",
+    "viewSource": "View source",
+    "facts": "Free and open source · GPL-3.0 · Android 9 and newer"
+  },
+  "numbers": {
+    "sectionAria": "Project numbers",
+    "stars": "GitHub stars",
+    "downloads": "Downloads on GitHub",
+    "contributors": "Contributors",
+    "languages": "Languages",
+    "compactThousand": "{n}k",
+    "compactMillion": "{n}M"
+  },
+  "home": {
+    "title": "Everything starts at home.",
+    "lede": "The app opens on one screen with every way in. Here is that screen, card by card.",
+    "groups": {
+      "adb": "ADB",
+      "fastboot": "Fastboot & Recovery",
+      "utilities": "Utilities"
+    },
+    "chips": {
+      "thisDevice": "This device",
+      "otherDevice": "Other device"
+    },
+    "cards": {
+      "localAdb": {
+        "title": "Local ADB",
+        "status": "Shizuku, root or basic shell",
+        "body": "Commands on this phone. Shizuku warms up at launch so the first command starts instantly, root goes through `su`, and basic shell needs nothing at all."
+      },
+      "otgAdb": {
+        "title": "ADB via OTG",
+        "status": "No root or Shizuku needed",
+        "body": "Plug another Android device into yours with an OTG adapter. Shell, files, logcat, mirroring, fastboot and sideload all run over the cable."
+      },
+      "wirelessAdb": {
+        "title": "ADB via Wireless Debugging",
+        "body": "Pair this phone with itself by typing the code into a notification, or pair another device on your Wi-Fi with a QR code or a six-digit code. Android 11 and newer. Saved devices reconnect in one tap, and real `adb` verbs like `tcpip`, `reboot` and `remount` work too.",
+        "pairingGuide": "Pairing guide",
+        "getStarted": "Get started"
+      },
+      "fastboot": {
+        "title": "Fastboot",
+        "status": "New in v8",
+        "body": "Flash partitions, read variables, wipe userdata and reboot to system, bootloader, recovery or fastbootd."
+      },
+      "sideload": {
+        "title": "ADB Sideload",
+        "status": "New in v8",
+        "body": "Send an OTA ZIP to a device in recovery. Progress stays in a notification while you use other apps."
+      },
+      "logcat": {
+        "title": "Logcat",
+        "status": "New in v8",
+        "body": "Live logs from this phone or another, with stacked filter profiles by package, tag, PID and level."
+      },
+      "agent": {
+        "title": "ADB Agent",
+        "status": "New in v8 · GitHub build",
+        "body": "Ask in plain words. It reads diagnostics and runs commands, each one waiting for your approval."
+      }
+    }
+  },
+  "tour": {
+    "title": "Built for real work.",
+    "lede": "Four screens from the v8 pre-release. Pick one.",
+    "tablistAria": "Feature screens",
+    "shell": {
+      "tab": "Shell",
+      "headline": "A terminal that knows ADB.",
+      "body": "Continuous output for `logcat` and `top`, an Abort button that stops the process, and suggestions for commands, package names and permissions while you type.",
+      "p1": "Search, save and share output",
+      "p2": "Bookmarks and history",
+      "p3": "Errors print in their own colour",
+      "alt": "Shell screen showing the output of dumpsys battery, with the Shizuku mode chip and an AI button beside the command field"
+    },
+    "mirror": {
+      "tab": "Mirror",
+      "headline": "See it and touch it.",
+      "body": "Mirror another device over USB or Wi-Fi and control it with multi-touch. Taps, swipes and pinches go straight through, and full screen keeps a floating control within reach.",
+      "p1": "Power, volume and screenshot keys",
+      "p2": "Immersive full screen",
+      "p3": "Built on scrcpy 4.1",
+      "alt": "Mirror screen controlling a Pixel 7 Pro over OTG, with navigation and hardware key bars below"
+    },
+    "logcat": {
+      "tab": "Logcat",
+      "headline": "Logs you can read.",
+      "body": "Stream logcat in a foreground service that keeps going when you switch apps. Colour bars mark each level, and filter profiles stack: include one app, exclude the noisy ones.",
+      "p1": "Filter by package, tag, PID or TID",
+      "p2": "Pause, resume and search",
+      "p3": "This device or another one",
+      "alt": "Logcat screen with colour-coded rows by level and tabs for this device and other device"
+    },
+    "fastboot": {
+      "tab": "Fastboot",
+      "headline": "Fastboot without the laptop.",
+      "body": "Plug in a device in bootloader mode and see its codename, slot and lock state. Flash with a slide to confirm, read variables, wipe data, or drop to the console for raw commands.",
+      "p1": "Flash any partition",
+      "p2": "Wipe data, get variables",
+      "p3": "Reboot to any mode",
+      "alt": "Fastboot dashboard showing a connected device, unlock status and Flash, Get variables, Wipe data and Reboot options tiles"
+    }
+  },
+  "more": {
+    "title": "And plenty more.",
+    "qs": {
+      "title": "Quick Settings tiles",
+      "body": "Up to ten tiles, each running a command through Shizuku or root. Try it: add a tile, then tap it.",
+      "viewAria": "Tiles demo view",
+      "tilesTab": "Tiles",
+      "logsTab": "Logs"
+    },
+    "files": {
+      "title": "File browser",
+      "body": "Push and pull over Wi-Fi or OTG with real ADB sync transfers. Multi-select, copy, cut, rename, and decide what happens on conflicts."
+    },
+    "backup": {
+      "title": "Scheduled backups",
+      "body": "Settings, commands, bookmarks and tiles, to an encrypted file or Google Drive. Daily, weekly or monthly."
+    },
+    "lang": {
+      "title": "16 languages",
+      "foot": "Translated by the community on Crowdin and switchable inside the app."
+    }
+  },
+  "qsDemo": {
+    "presets": {
+      "caffeine": "Caffeine",
+      "fastAnimations": "Fast animations",
+      "darkMode": "Dark mode",
+      "adbWifi": "ADB over Wi-Fi",
+      "showTaps": "Show taps",
+      "layoutBounds": "Layout bounds"
+    },
+    "on": "On",
+    "off": "Off",
+    "slotLabel": "Tile {n}",
+    "addSlotAria": "Add tile {n}",
+    "totalExecutions": "Total executions",
+    "successRate": "Success rate",
+    "recentActivity": "Recent activity",
+    "filter": "Filter",
+    "success": "Success",
+    "failed": "Failed",
+    "errorPrefix": "Error: {message}",
+    "shizukuNotRunning": "Shizuku is not running",
+    "longAgo": "Long ago"
+  },
+  "yours": {
+    "title": "Make it yours.",
+    "lede": "Material You from your wallpaper, or one of 20 seed colours across nine palette styles. Pick a seed and this page re-themes itself the way the app does.",
+    "seedsAria": "Seed colours from the app",
+    "seedAria": "Seed colour {n}",
+    "facts": "High contrast dark for OLED · 39 fonts, or import your own · Colour schemes you can export and share"
+  },
+  "download": {
+    "title": "Get aShell You.",
+    "latestStable": "Latest stable",
+    "githubTitle": "GitHub Releases",
+    "githubBody": "The full build, including the ADB Agent and Google Drive backup. v8 pre-releases with mirror, logcat, fastboot and sideload land here first.",
+    "downloadApk": "Download APK",
+    "allReleases": "All releases",
+    "fdroidTitle": "F-Droid",
+    "fdroidBody": "Built and signed by F-Droid from source. Ships without the AI module and Google Drive backup.",
+    "openFdroid": "Open F-Droid",
+    "izzyTitle": "IzzyOnDroid",
+    "izzyBody": "Updates through any F-Droid client with the IzzyOnDroid repository added.",
+    "openIzzy": "Open IzzyOnDroid",
+    "needTitle": "What you need",
+    "needBody": "Android 9 or newer. For commands on your own phone, use Shizuku, root or wireless debugging. For another device, your phone needs nothing extra: just enable USB or wireless debugging on the target.",
+    "wikiLink": "Setup guides on the wiki",
+    "warnTitle": "Know the command first",
+    "warnBody": "aShell You runs real commands with real permissions. A wiped partition stays wiped. Basic knowledge of ADB and Linux commands is expected."
+  },
+  "community": {
+    "title": "Built in the open.",
+    "reportIssue": "Report an issue",
+    "translateCrowdin": "Translate on Crowdin",
+    "telegram": "Telegram",
+    "support": "Support",
+    "buyMeACoffee": "Buy Me a Coffee"
+  },
+  "footer": {
+    "backToTopAria": "Back to top: aShell You",
+    "linksAria": "Footer",
+    "github": "GitHub",
+    "wiki": "Wiki",
+    "support": "Support",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "license": "GPL-3.0",
+    "credit": "Designed and developed by {author} · {email}"
+  }
+}

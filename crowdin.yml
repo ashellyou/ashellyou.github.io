@@ -1,0 +1,17 @@
+project_id_env: CROWDIN_PROJECT_ID
+api_token_env: CROWDIN_PERSONAL_TOKEN
+base_path: .
+preserve_hierarchy: true
+
+files:
+  - source: /locales/en.json
+    dest: /website/en.json
+    translation: /locales/%two_letters_code%.json
+    skip_untranslated_strings: true
+    languages_mapping:
+      two_letters_code:
+        pt-BR: pt-BR
+        pt-PT: pt-PT
+        zh-CN: zh-CN
+        zh-TW: zh-TW
+        es-419: es-419

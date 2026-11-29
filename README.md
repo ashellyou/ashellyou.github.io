@@ -25,7 +25,12 @@ To run this project locally on your machine:
    cd ashellyou.github.io
    ```
 
-2. **Start a local server**
+2. **Rebuild localized pages (after editing `src/index.template.html` or `locales/*.json`)**
+   ```bash
+   node scripts/build-i18n.mjs
+   ```
+
+3. **Start a local server**
    You can use any static file server. For example, with `http-server`:
    ```bash
    # Install if not present
@@ -35,8 +40,15 @@ To run this project locally on your machine:
    http-server -p 8080
    ```
 
-3. **Open in browser**
+4. **Open in browser**
    Navigate to `http://localhost:8080` to view the changes.
+
+## Localization (Crowdin) 🌍
+
+Website copy lives in [`locales/en.json`](locales/en.json) and is compiled into static per-locale pages (`/` for English, `/<lang>/` for translated languages meeting the coverage threshold in [`locales/config.json`](locales/config.json)) by `scripts/build-i18n.mjs`.
+
+- **Crowdin config**: [`crowdin.yml`](crowdin.yml) uploads `/locales/en.json` to `/website/en.json` on Crowdin and downloads translations to `/locales/<lang>.json`.
+- **Automated workflows**: `.github/workflows/crowdin.yml` syncs with Crowdin when `CROWDIN_PROJECT_ID` and `CROWDIN_PERSONAL_TOKEN` repository secrets are set (or you can connect Crowdin's native GitHub integration), and `.github/workflows/build-i18n.yml` rebuilds localized pages on `main`.
 
 ## Contributing 🤝
 

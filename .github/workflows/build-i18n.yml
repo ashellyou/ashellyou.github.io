@@ -1,0 +1,61 @@
+name: Build localized pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - locales/**
+      - src/index.template.html
+      - scripts/build-i18n.mjs
+      - stats.json
+  pull_request:
+    paths:
+      - locales/**
+      - src/index.template.html
+      - scripts/build-i18n.mjs
+      - tests/**
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-i18n
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run i18n tests
+        run: node --test tests/i18n.test.mjs
+
+      - name: Build localized pages
+        if: github.event_name != 'pull_request'
+        run: node scripts/build-i18n.mjs
+
+      - name: Verify build output on PR
+        if: github.event_name == 'pull_request'
+        run: node scripts/build-i18n.mjs --out-dir "${{ runner.temp }}/site-preview"
+
+      - name: Commit generated pages
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -z "$(git status --porcelain -- index.html sitemap.xml '*/index.html')" ]; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- index.html sitemap.xml '*/index.html'
+          git commit -m "chore(i18n): rebuild localized pages"
+          git push

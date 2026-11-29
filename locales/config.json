@@ -1,0 +1,120 @@
+{
+  "defaultLocale": "en",
+  "baseUrl": "https://ashellyou.com",
+  "crowdinUrl": "https://crowdin.com/project/ashellyou",
+  "minCoverage": 0.8,
+  "locales": {
+    "en": {
+      "slug": "",
+      "nativeName": "English",
+      "shortLabel": "EN",
+      "dir": "ltr",
+      "ogLocale": "en_US"
+    },
+    "ar": {
+      "slug": "ar",
+      "nativeName": "العربية",
+      "shortLabel": "AR",
+      "dir": "rtl",
+      "ogLocale": "ar_AR"
+    },
+    "de": {
+      "slug": "de",
+      "nativeName": "Deutsch",
+      "shortLabel": "DE",
+      "dir": "ltr",
+      "ogLocale": "de_DE"
+    },
+    "es": {
+      "slug": "es",
+      "nativeName": "Español",
+      "shortLabel": "ES",
+      "dir": "ltr",
+      "ogLocale": "es_ES"
+    },
+    "fa": {
+      "slug": "fa",
+      "nativeName": "فارسی",
+      "shortLabel": "FA",
+      "dir": "rtl",
+      "ogLocale": "fa_IR"
+    },
+    "fr": {
+      "slug": "fr",
+      "nativeName": "Français",
+      "shortLabel": "FR",
+      "dir": "ltr",
+      "ogLocale": "fr_FR"
+    },
+    "hi": {
+      "slug": "hi",
+      "nativeName": "हिन्दी",
+      "shortLabel": "HI",
+      "dir": "ltr",
+      "ogLocale": "hi_IN"
+    },
+    "it": {
+      "slug": "it",
+      "nativeName": "Italiano",
+      "shortLabel": "IT",
+      "dir": "ltr",
+      "ogLocale": "it_IT"
+    },
+    "ja": {
+      "slug": "ja",
+      "nativeName": "日本語",
+      "shortLabel": "JA",
+      "dir": "ltr",
+      "ogLocale": "ja_JP"
+    },
+    "pt-BR": {
+      "slug": "pt-br",
+      "nativeName": "Português (Brasil)",
+      "shortLabel": "PT-BR",
+      "dir": "ltr",
+      "ogLocale": "pt_BR"
+    },
+    "pt-PT": {
+      "slug": "pt-pt",
+      "nativeName": "Português (Portugal)",
+      "shortLabel": "PT-PT",
+      "dir": "ltr",
+      "ogLocale": "pt_PT"
+    },
+    "ru": {
+      "slug": "ru",
+      "nativeName": "Русский",
+      "shortLabel": "RU",
+      "dir": "ltr",
+      "ogLocale": "ru_RU"
+    },
+    "tr": {
+      "slug": "tr",
+      "nativeName": "Türkçe",
+      "shortLabel": "TR",
+      "dir": "ltr",
+      "ogLocale": "tr_TR"
+    },
+    "uk": {
+      "slug": "uk",
+      "nativeName": "Українська",
+      "shortLabel": "UK",
+      "dir": "ltr",
+      "ogLocale": "uk_UA"
+    },
+    "vi": {
+      "slug": "vi",
+      "nativeName": "Tiếng Việt",
+      "shortLabel": "VI",
+      "dir": "ltr",
+      "ogLocale": "vi_VN"
+    },
+    "zh-CN": {
+      "slug": "zh-cn",
+      "nativeName": "简体中文",
+      "shortLabel": "ZH",
+      "dir": "ltr",
+      "ogLocale": "zh_CN"
+    }
+  }
+}
