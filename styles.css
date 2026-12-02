@@ -349,7 +349,7 @@ code {
 }
 
 .brand__logo {
-  height: 2.1rem;
+  height: clamp(1.65rem, 4.8vw, 2.1rem);
   width: auto;
   overflow: visible;
   display: block;
@@ -478,7 +478,18 @@ code {
   background: var(--primary-container-high);
 }
 
-@media (min-width: 25rem) {
+@media (max-width: 24.99rem) {
+  .appbar {
+    gap: var(--space-xs);
+  }
+
+  .tonal-pill {
+    padding: 0 var(--space-sm);
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 32rem) {
   .appbar__actions .icon-btn {
     display: grid;
   }
@@ -2228,7 +2239,7 @@ a.source:hover .source__go .ms {
   transform: scale(0.95);
 }
 
-@media (max-width: 24.99rem) {
+@media (max-width: 27.99rem) {
   .lang-btn {
     padding: 0;
     border-radius: 50%;
@@ -2245,13 +2256,28 @@ a.source:hover .source__go .ms {
   inset-inline-end: 0;
   z-index: var(--z-bar);
   min-width: 14rem;
-  max-height: min(70vh, 26rem);
+  max-width: calc(100vw - var(--page-gutter) * 2);
+  max-height: min(70dvh, calc(100dvh - 6rem), 26rem);
   overflow-y: auto;
   scrollbar-width: thin;
   padding: var(--space-2xs);
   border-radius: var(--shape-xl);
   background: var(--surface-bright);
   box-shadow: var(--elev-3), 0 0 0 1px var(--outline-variant);
+}
+
+@media (max-width: 33.99rem) {
+  .lang-picker {
+    position: static;
+  }
+
+  .lang-menu {
+    inset-inline-end: var(--page-gutter);
+    inset-inline-start: auto;
+    min-width: 0;
+    width: min(18rem, calc(100% - var(--page-gutter) * 2));
+    max-width: calc(100% - var(--page-gutter) * 2);
+  }
 }
 
 .lang-menu[hidden] {
@@ -2270,12 +2296,12 @@ a.source:hover .source__go .ms {
   justify-content: space-between;
   gap: var(--space-sm);
   min-height: 2.75rem;
-  padding: 0 var(--space-sm);
+  padding: 0.375rem var(--space-sm);
   border-radius: var(--shape-md);
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--on-surface);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   transition: background-color var(--dur-2) var(--ease-standard), border-radius var(--dur-3) var(--spring);
 }
 

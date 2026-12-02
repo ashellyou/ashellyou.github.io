@@ -170,10 +170,34 @@ function initLangPicker() {
     if (btn && menu) {
         const links = [...menu.querySelectorAll('a')];
 
+        const fitMenu = () => {
+            if (menu.hidden) return;
+            menu.style.removeProperty('transform');
+            const pad = 16;
+            const vw = document.documentElement.clientWidth || window.innerWidth;
+            const rect = menu.getBoundingClientRect();
+            let shift = 0;
+            if (rect.right > vw - pad) {
+                shift = vw - pad - rect.right;
+            } else if (rect.left < pad) {
+                shift = pad - rect.left;
+            }
+            if (shift !== 0) {
+                menu.style.transform = `translateX(${Math.round(shift)}px)`;
+            }
+        };
+
         const setOpen = open => {
             btn.setAttribute('aria-expanded', String(open));
             menu.hidden = !open;
+            if (open) {
+                fitMenu();
+            } else {
+                menu.style.removeProperty('transform');
+            }
         };
+
+        window.addEventListener('resize', fitMenu, { passive: true });
 
         btn.addEventListener('click', e => {
             e.stopPropagation();
