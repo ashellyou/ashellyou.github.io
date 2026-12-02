@@ -5,11 +5,16 @@ on:
     branches:
       - main
     paths:
-      - locales/en.json
+      - locales/**
       - crowdin.yml
   schedule:
     - cron: "30 4 * * 1"
   workflow_dispatch:
+    inputs:
+      upload_language:
+        description: "Optional locale code to upload to Crowdin (e.g. ru)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -20,7 +25,106 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      has_source_changes: ${{ steps.changes.outputs.has_source_changes }}
+      has_locales: ${{ steps.changes.outputs.has_locales }}
+      langs: ${{ steps.changes.outputs.langs }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed localization files
+        id: changes
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          UPLOAD_LANG: ${{ inputs.upload_language }}
+          BEFORE_SHA: ${{ github.event.before }}
+          CURRENT_SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$UPLOAD_LANG" ]; then
+            LANG_JSON=$(node -e 'console.log(JSON.stringify([process.env.UPLOAD_LANG]))')
+            echo "has_source_changes=false" >> "$GITHUB_OUTPUT"
+            echo "has_locales=true" >> "$GITHUB_OUTPUT"
+            echo "langs=$LANG_JSON" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ "$EVENT_NAME" != "push" ]; then
+            echo "has_source_changes=false" >> "$GITHUB_OUTPUT"
+            echo "has_locales=false" >> "$GITHUB_OUTPUT"
+            echo "langs=[]" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          BEFORE="$BEFORE_SHA"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            BEFORE="HEAD~1"
+          fi
+
+          CHANGED=$(git diff --diff-filter=ACMR --name-only "$BEFORE" "$CURRENT_SHA" || true)
+          if echo "$CHANGED" | grep -qE '^(locales/en\.json|crowdin\.yml)$'; then
+            echo "has_source_changes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_source_changes=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          MSG=$(git log -1 --format=%B "$CURRENT_SHA")
+          if echo "$MSG" | grep -qE '^(chore\(i18n\): update Crowdin translations|New Crowdin translations)'; then
+            echo "has_locales=false" >> "$GITHUB_OUTPUT"
+            echo "langs=[]" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          LANGS=$(echo "$CHANGED" | grep -E '^locales/[^/]+\.json$' | grep -vE '^locales/(en|config)\.json$' | sed -E 's#^locales/(.+)\.json$#\1#' | node -e '
+            const fs = require("fs");
+            const lines = fs.readFileSync(0, "utf8").split(/\r?\n/).filter(Boolean);
+            console.log(JSON.stringify(lines));
+          ')
+          if [ "$LANGS" != "[]" ]; then
+            echo "has_locales=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_locales=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "langs=$LANGS" >> "$GITHUB_OUTPUT"
+
+  upload_translations:
+    needs: detect
+    if: needs.detect.outputs.has_locales == 'true'
+    runs-on: ubuntu-latest
+    env:
+      HAS_CROWDIN_SECRETS: ${{ secrets.CROWDIN_PROJECT_ID != '' && secrets.CROWDIN_PERSONAL_TOKEN != '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: ${{ fromJson(needs.detect.outputs.langs) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Upload translation to Crowdin
+        uses: crowdin/github-action@v3
+        if: env.HAS_CROWDIN_SECRETS == 'true'
+        with:
+          upload_sources: false
+          upload_translations: true
+          upload_language: ${{ matrix.lang }}
+          auto_approve_imported: true
+          import_eq_suggestions: true
+          download_translations: false
+          create_pull_request: false
+          config: crowdin.yml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
+
   sync:
+    needs: [detect, upload_translations]
+    if: ${{ always() && needs.detect.result == 'success' && (needs.upload_translations.result == 'success' || needs.upload_translations.result == 'skipped') && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.upload_language == '') || needs.detect.outputs.has_source_changes == 'true') }}
     runs-on: ubuntu-latest
     env:
       HAS_CROWDIN_SECRETS: ${{ secrets.CROWDIN_PROJECT_ID != '' && secrets.CROWDIN_PERSONAL_TOKEN != '' }}

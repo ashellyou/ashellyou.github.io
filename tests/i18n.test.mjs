@@ -158,15 +158,57 @@ test('buildSite generates RTL subpaths, hreflang, sitemap, and cleans stale loca
   }
 });
 
-test('workspace root index.html and sitemap.xml have zero unrendered template placeholders', () => {
+test('workspace generated pages and sitemap.xml are valid and include published locales', () => {
   const indexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
   assert.doesNotMatch(indexHtml, /\{\{[a-zA-Z0-9_.]+\}\}/);
   assert.match(indexHtml, /<html lang="en" dir="ltr">/);
   assert.match(indexHtml, /id="lang-btn"/);
   assert.match(indexHtml, /id="i18n-data"/);
+  assert.match(indexHtml, /hreflang="ru" href="https:\/\/ashellyou\.com\/ru\/"/);
+
+  const ruHtml = fs.readFileSync(path.join(ROOT_DIR, 'ru', 'index.html'), 'utf8');
+  assert.doesNotMatch(ruHtml, /\{\{[a-zA-Z0-9_.]+\}\}/);
+  assert.match(ruHtml, /<html lang="ru" dir="ltr">/);
+  assert.match(ruHtml, /<link rel="canonical" href="https:\/\/ashellyou\.com\/ru\/">/);
+  assert.match(ruHtml, /<meta property="og:locale" content="ru_RU">/);
 
   const sitemap = fs.readFileSync(path.join(ROOT_DIR, 'sitemap.xml'), 'utf8');
   assert.match(sitemap, /<loc>https:\/\/ashellyou\.com\/<\/loc>/);
-  assert.match(sitemap, /<lastmod>2026-11-25<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/ashellyou\.com\/ru\/<\/loc>/);
+  assert.match(sitemap, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   assert.match(sitemap, /hreflang="x-default"/);
+});
+
+test('committed translation files preserve placeholders and formatting markers', () => {
+  const enFlat = flattenStrings(
+    JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'locales', 'en.json'), 'utf8'))
+  );
+  const files = fs
+    .readdirSync(path.join(ROOT_DIR, 'locales'))
+    .filter(f => f.endsWith('.json') && f !== 'config.json' && f !== 'en.json');
+
+  assert.ok(files.includes('ru.json'), 'Expected locales/ru.json to be present');
+
+  for (const file of files) {
+    const flat = flattenStrings(
+      JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'locales', file), 'utf8'))
+    );
+    for (const [key, enVal] of Object.entries(enFlat)) {
+      const val = flat[key];
+      if (!val || !val.trim()) continue;
+      for (const ph of enVal.match(/\{[a-zA-Z0-9_]+\}/g) || []) {
+        assert.ok(val.includes(ph), `${file} ${key} missing placeholder ${ph}`);
+      }
+      assert.equal(
+        (val.match(/`/g) || []).length,
+        (enVal.match(/`/g) || []).length,
+        `${file} ${key} backtick count mismatch`
+      );
+      assert.equal(
+        (val.match(/\*/g) || []).length,
+        (enVal.match(/\*/g) || []).length,
+        `${file} ${key} asterisk count mismatch`
+      );
+    }
+  }
 });

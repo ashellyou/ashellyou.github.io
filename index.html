@@ -13,12 +13,13 @@
     <meta name="color-scheme" content="light">
     <link rel="canonical" href="https://ashellyou.com/">
     <link rel="alternate" hreflang="en" href="https://ashellyou.com/">
+    <link rel="alternate" hreflang="ru" href="https://ashellyou.com/ru/">
     <link rel="alternate" hreflang="x-default" href="https://ashellyou.com/">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="aShell You">
     <meta property="og:locale" content="en_US">
-
+    <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:url" content="https://ashellyou.com/">
     <meta property="og:title" content="aShell You · ADB at your fingertips">
     <meta property="og:description" content="Shell, ADB and fastboot for Android. Mirror screens, read logcat, flash partitions and move files over Shizuku, root, Wi-Fi or USB OTG. Free and open source.">
@@ -178,6 +179,7 @@
                 <nav class="lang-menu" id="lang-menu" aria-label="Available languages" hidden>
                     <ul class="lang-menu__list">
                         <li><a href="/" hreflang="en" lang="en" dir="ltr" aria-current="page" class="is-active"><span>English</span><span class="ms lang-menu__check" aria-hidden="true">check</span></a></li>
+                        <li><a href="/ru/" hreflang="ru" lang="ru" dir="ltr"><span>Русский</span></a></li>
                     </ul>
                     <a class="lang-menu__crowdin" href="https://crowdin.com/project/ashellyou" target="_blank" rel="noopener">
                         <span class="ms" aria-hidden="true">edit</span>
@@ -540,10 +542,13 @@
             </nav>
             <p class="foot__credit">Designed and developed by <a href="https://github.com/DP-Hridayan" target="_blank" rel="noopener">DP Hridayan</a> · <a href="mailto:hridayan@ashellyou.com">hridayan@ashellyou.com</a></p>
         </div>
-
+        <nav class="foot__langs" aria-label="Available languages">
+            <a href="/" hreflang="en" lang="en" dir="ltr" aria-current="page">English</a>
+            <a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a>
+        </nav>
     </footer>
 
-    <script id="i18n-data" type="application/json">{"lang":"en","defaultLocale":"en","locales":[{"code":"en","nativeName":"English","url":"/"}],"strings":{"langSwitcher":{"promptText":"This page is available in {language}.","promptSwitch":"Switch","promptDismiss":"Dismiss language suggestion"},"numbers":{"compactThousand":"{n}k","compactMillion":"{n}M"},"qsDemo":{"presets":{"caffeine":"Caffeine","fastAnimations":"Fast animations","darkMode":"Dark mode","adbWifi":"ADB over Wi-Fi","showTaps":"Show taps","layoutBounds":"Layout bounds"},"on":"On","off":"Off","slotLabel":"Tile {n}","addSlotAria":"Add tile {n}","totalExecutions":"Total executions","successRate":"Success rate","recentActivity":"Recent activity","filter":"Filter","success":"Success","failed":"Failed","errorPrefix":"Error: {message}","shizukuNotRunning":"Shizuku is not running","longAgo":"Long ago"},"yours":{"seedAria":"Seed colour {n}"}}}</script>
+    <script id="i18n-data" type="application/json">{"lang":"en","defaultLocale":"en","locales":[{"code":"en","nativeName":"English","url":"/"},{"code":"ru","nativeName":"Русский","url":"/ru/"}],"strings":{"langSwitcher":{"promptText":"This page is available in {language}.","promptSwitch":"Switch","promptDismiss":"Dismiss language suggestion"},"numbers":{"compactThousand":"{n}k","compactMillion":"{n}M"},"qsDemo":{"presets":{"caffeine":"Caffeine","fastAnimations":"Fast animations","darkMode":"Dark mode","adbWifi":"ADB over Wi-Fi","showTaps":"Show taps","layoutBounds":"Layout bounds"},"on":"On","off":"Off","slotLabel":"Tile {n}","addSlotAria":"Add tile {n}","totalExecutions":"Total executions","successRate":"Success rate","recentActivity":"Recent activity","filter":"Filter","success":"Success","failed":"Failed","errorPrefix":"Error: {message}","shizukuNotRunning":"Shizuku is not running","longAgo":"Long ago"},"yours":{"seedAria":"Seed colour {n}"}}}</script>
     <script src="/script.js" defer></script>
 </body>
 </html>
