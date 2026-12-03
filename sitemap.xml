@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ashellyou.com/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ashellyou.com/"/>
@@ -19,7 +19,7 @@
   </url>
   <url>
     <loc>https://ashellyou.com/ru/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ashellyou.com/"/>
