@@ -48,7 +48,15 @@ To run this project locally on your machine:
 Website copy lives in [`locales/en.json`](locales/en.json) and is compiled into static per-locale pages (`/` for English, `/<lang>/` for translated languages meeting the coverage threshold in [`locales/config.json`](locales/config.json)) by `scripts/build-i18n.mjs`.
 
 - **Crowdin config**: [`crowdin.yml`](crowdin.yml) uploads `/locales/en.json` to `/website/en.json` on Crowdin and downloads translations to `/locales/<lang>.json`.
-- **Automated workflows**: `.github/workflows/crowdin.yml` syncs with Crowdin when `CROWDIN_PROJECT_ID` and `CROWDIN_PERSONAL_TOKEN` repository secrets are set (or you can connect Crowdin's native GitHub integration), and `.github/workflows/build-i18n.yml` rebuilds localized pages on `main`.
+- **Automated workflows**:
+  - `.github/workflows/crowdin.yml` uploads source strings (`locales/en.json`) and local translation updates to Crowdin.
+  - `.github/workflows/crowdin_download.yml` downloads website translations daily (or on manual dispatch with optional language / approved-only filters), validates formatting, summarizes Crowdin progress, and updates `l10n_crowdin_translations`.
+  - `.github/workflows/build-i18n.yml` runs tests and rebuilds localized pages on `main`.
+- **Check translation status**:
+  ```bash
+  node scripts/crowdin-status.mjs
+  ```
+  Set `CROWDIN_PROJECT_ID` and `CROWDIN_PERSONAL_TOKEN` to include live Crowdin translation/approval percentages for `/website/en.json`, or pass `--ref origin/l10n_crowdin_translations` to inspect downloaded translations on the PR branch.
 
 ## Contributing 🤝
 

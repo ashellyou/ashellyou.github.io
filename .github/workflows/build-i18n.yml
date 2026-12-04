@@ -13,7 +13,7 @@ on:
     paths:
       - locales/**
       - src/index.template.html
-      - scripts/build-i18n.mjs
+      - scripts/**
       - tests/**
   workflow_dispatch:
 
@@ -37,7 +37,7 @@ jobs:
           node-version: "22"
 
       - name: Run i18n tests
-        run: node --test tests/i18n.test.mjs
+        run: node --test tests/i18n.test.mjs tests/crowdin.test.mjs
 
       - name: Build localized pages
         if: github.event_name != 'pull_request'

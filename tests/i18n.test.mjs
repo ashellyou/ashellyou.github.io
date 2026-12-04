@@ -11,7 +11,8 @@ import {
   flattenStrings,
   formatInlineCode,
   mergeWithFallback,
-  renderHeroTitle
+  renderHeroTitle,
+  validateTranslation
 } from '../scripts/build-i18n.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -180,9 +181,7 @@ test('workspace generated pages and sitemap.xml are valid and include published 
 });
 
 test('committed translation files preserve placeholders and formatting markers', () => {
-  const enFlat = flattenStrings(
-    JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'locales', 'en.json'), 'utf8'))
-  );
+  const en = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'locales', 'en.json'), 'utf8'));
   const files = fs
     .readdirSync(path.join(ROOT_DIR, 'locales'))
     .filter(f => f.endsWith('.json') && f !== 'config.json' && f !== 'en.json');
@@ -190,25 +189,32 @@ test('committed translation files preserve placeholders and formatting markers',
   assert.ok(files.includes('ru.json'), 'Expected locales/ru.json to be present');
 
   for (const file of files) {
-    const flat = flattenStrings(
-      JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'locales', file), 'utf8'))
+    const tr = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'locales', file), 'utf8'));
+    const issues = validateTranslation(en, tr);
+    assert.deepEqual(
+      issues,
+      [],
+      `${file} validation failed: ${issues.map(i => `${i.key}: ${i.message}`).join('; ')}`
     );
-    for (const [key, enVal] of Object.entries(enFlat)) {
-      const val = flat[key];
-      if (!val || !val.trim()) continue;
-      for (const ph of enVal.match(/\{[a-zA-Z0-9_]+\}/g) || []) {
-        assert.ok(val.includes(ph), `${file} ${key} missing placeholder ${ph}`);
-      }
-      assert.equal(
-        (val.match(/`/g) || []).length,
-        (enVal.match(/`/g) || []).length,
-        `${file} ${key} backtick count mismatch`
-      );
-      assert.equal(
-        (val.match(/\*/g) || []).length,
-        (enVal.match(/\*/g) || []).length,
-        `${file} ${key} asterisk count mismatch`
-      );
-    }
   }
+});
+
+test('validateTranslation flags missing placeholders, backticks, and asterisks', () => {
+  const en = {
+    greeting: 'Tile {n}',
+    cmd: 'Run `su` or `adb`',
+    hero: 'ADB at your *fingertips.*'
+  };
+  const bad = {
+    greeting: 'Tile',
+    cmd: 'Run `su or adb',
+    hero: 'ADB *fingertips'
+  };
+
+  const issues = validateTranslation(en, bad);
+  assert.equal(issues.length, 3);
+  assert.deepEqual(
+    issues.map(i => i.type),
+    ['placeholder', 'backtick', 'asterisk']
+  );
 });

@@ -1,0 +1,169 @@
+name: Crowdin Download
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      download_language:
+        description: "Optional locale code to download from Crowdin (e.g. uk, de, pt-BR)"
+        required: false
+        default: ""
+      export_only_approved:
+        description: "Download only approved translations from Crowdin"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: crowdin-sync
+  cancel-in-progress: false
+
+jobs:
+  download:
+    name: Download website translations
+    runs-on: ubuntu-latest
+    env:
+      HAS_CROWDIN_SECRETS: ${{ secrets.CROWDIN_PROJECT_ID != '' && secrets.CROWDIN_PERSONAL_TOKEN != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check Crowdin secrets
+        if: env.HAS_CROWDIN_SECRETS != 'true'
+        run: |
+          echo "::notice::CROWDIN_PROJECT_ID and CROWDIN_PERSONAL_TOKEN are not configured; skipping Crowdin download."
+
+      - name: Download translations from Crowdin
+        uses: crowdin/github-action@v3
+        if: env.HAS_CROWDIN_SECRETS == 'true'
+        with:
+          upload_sources: false
+          upload_translations: false
+          download_translations: true
+          download_language: ${{ inputs.download_language }}
+          skip_untranslated_strings: true
+          export_only_approved: ${{ inputs.export_only_approved == true }}
+          push_translations: false
+          create_pull_request: false
+          config: crowdin.yml
+        env:
+          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
+
+      - name: Inspect website translation status
+        if: env.HAS_CROWDIN_SECRETS == 'true'
+        env:
+          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
+        run: |
+          node scripts/crowdin-status.mjs \
+            --prune-empty \
+            --summary-file "$GITHUB_STEP_SUMMARY" \
+            --pr-body-file "${{ runner.temp }}/crowdin-pr-body.md"
+
+      - name: Commit translations and open Pull Request
+        if: env.HAS_CROWDIN_SECRETS == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          BRANCH="l10n_crowdin_translations"
+          PR_BODY_FILE="${{ runner.temp }}/crowdin-pr-body.md"
+
+          git checkout -- locales/en.json locales/config.json
+
+          CHANGED_FILES=$(git status --porcelain -- 'locales/*.json')
+          if [ -z "$CHANGED_FILES" ]; then
+            echo "No website translation changes from Crowdin."
+            echo "No website translation changes relative to \`main\`." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          git config user.name "Crowdin Bot"
+          git config user.email "support+bot@crowdin.com"
+          git checkout -B "$BRANCH"
+          git add -- 'locales/*.json'
+          if git diff --cached --quiet; then
+            echo "No website translation changes staged."
+            echo "No website translation changes relative to \`main\`." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -m "chore(i18n): update Crowdin translations"
+
+          NEEDS_PUSH=true
+          if git fetch origin "+refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}" 2>/dev/null; then
+            LOCAL_TREE=$(git rev-parse 'HEAD^{tree}')
+            REMOTE_TREE=$(git rev-parse "origin/${BRANCH}^{tree}")
+            REMOTE_PARENT=$(git rev-parse "origin/${BRANCH}^" 2>/dev/null || echo "")
+            MAIN_SHA=$(git rev-parse 'HEAD^')
+            if [ "$LOCAL_TREE" = "$REMOTE_TREE" ] && [ "$REMOTE_PARENT" = "$MAIN_SHA" ]; then
+              NEEDS_PUSH=false
+            fi
+          fi
+
+          if [ "$NEEDS_PUSH" = true ]; then
+            git push --force origin "$BRANCH"
+          else
+            echo "Remote branch $BRANCH is already up to date with main."
+          fi
+
+          EXISTING_PR=$(gh pr list \
+            --repo "$GITHUB_REPOSITORY" \
+            --head "$BRANCH" \
+            --base main \
+            --state open \
+            --json number \
+            --jq '.[0].number // empty' || true)
+
+          if [ -n "$EXISTING_PR" ]; then
+            set +e
+            EDIT_OUT=$(gh pr edit "$EXISTING_PR" --repo "$GITHUB_REPOSITORY" --body-file "$PR_BODY_FILE" 2>&1)
+            EDIT_CODE=$?
+            set -e
+            if [ "$EDIT_CODE" -eq 0 ]; then
+              echo "Updated existing pull request #$EXISTING_PR"
+            else
+              echo "::warning::Updated branch $BRANCH, but could not edit PR #$EXISTING_PR: $EDIT_OUT"
+            fi
+          else
+            set +e
+            PR_OUT=$(gh pr create \
+              --repo "$GITHUB_REPOSITORY" \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(i18n): update Crowdin translations" \
+              --body-file "$PR_BODY_FILE" 2>&1)
+            PR_CODE=$?
+            set -e
+            if [ "$PR_CODE" -eq 0 ]; then
+              echo "Created pull request: $PR_OUT"
+              {
+                echo ""
+                echo "**Pull Request:** $PR_OUT"
+              } >> "$GITHUB_STEP_SUMMARY"
+            elif echo "$PR_OUT" | grep -qiE 'not permitted to create|403|Resource not accessible'; then
+              COMPARE_URL="https://github.com/${GITHUB_REPOSITORY}/compare/main...${BRANCH}?expand=1"
+              echo "::warning::Updated branch '$BRANCH', but GitHub Actions is not permitted to create pull requests. Enable 'Allow GitHub Actions to create and approve pull requests' in Settings -> Actions -> General (or add a PAT_TOKEN secret), or open the PR here: $COMPARE_URL"
+              {
+                echo ""
+                echo "> [!WARNING]"
+                echo "> Updated branch \`$BRANCH\`, but GitHub Actions is not permitted to create pull requests in repository settings."
+                echo "> Enable **Allow GitHub Actions to create and approve pull requests** (or configure a \`PAT_TOKEN\` secret), or [open the pull request manually]($COMPARE_URL)."
+              } >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "$PR_OUT" >&2
+              exit "$PR_CODE"
+            fi
+          fi

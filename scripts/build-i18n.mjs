@@ -109,6 +109,52 @@ export function computeCoverage(source, translation) {
   };
 }
 
+/**
+ * Validates placeholders, inline code backticks, and accent asterisks against source strings.
+ */
+export function validateTranslation(source, translation) {
+  const sourceFlat = flattenStrings(source);
+  const trFlat = flattenStrings(translation);
+  const issues = [];
+
+  for (const [key, enVal] of Object.entries(sourceFlat)) {
+    const val = trFlat[key];
+    if (!isNonEmptyString(val)) continue;
+
+    for (const ph of enVal.match(/\{[a-zA-Z0-9_]+\}/g) || []) {
+      if (!val.includes(ph)) {
+        issues.push({
+          key,
+          type: 'placeholder',
+          message: `missing placeholder ${ph}`
+        });
+      }
+    }
+
+    const enTicks = (enVal.match(/`/g) || []).length;
+    const trTicks = (val.match(/`/g) || []).length;
+    if (trTicks !== enTicks) {
+      issues.push({
+        key,
+        type: 'backtick',
+        message: `backtick count mismatch (expected ${enTicks}, got ${trTicks})`
+      });
+    }
+
+    const enStars = (enVal.match(/\*/g) || []).length;
+    const trStars = (val.match(/\*/g) || []).length;
+    if (trStars !== enStars) {
+      issues.push({
+        key,
+        type: 'asterisk',
+        message: `asterisk count mismatch (expected ${enStars}, got ${trStars})`
+      });
+    }
+  }
+
+  return issues;
+}
+
 export function resolveLocaleMeta(code, config) {
   const configured = config.locales?.[code] || {};
   const isDefault = code === config.defaultLocale;

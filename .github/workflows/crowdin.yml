@@ -7,8 +7,6 @@ on:
     paths:
       - locales/**
       - crowdin.yml
-  schedule:
-    - cron: "30 4 * * 1"
   workflow_dispatch:
     inputs:
       upload_language:
@@ -17,8 +15,7 @@ on:
         default: ""
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: crowdin-sync
@@ -122,9 +119,9 @@ jobs:
           CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
 
-  sync:
+  upload_sources:
     needs: [detect, upload_translations]
-    if: ${{ always() && needs.detect.result == 'success' && (needs.upload_translations.result == 'success' || needs.upload_translations.result == 'skipped') && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.upload_language == '') || needs.detect.outputs.has_source_changes == 'true') }}
+    if: ${{ always() && needs.detect.result == 'success' && (needs.upload_translations.result == 'success' || needs.upload_translations.result == 'skipped') && ((github.event_name == 'workflow_dispatch' && inputs.upload_language == '') || needs.detect.outputs.has_source_changes == 'true') }}
     runs-on: ubuntu-latest
     env:
       HAS_CROWDIN_SECRETS: ${{ secrets.CROWDIN_PROJECT_ID != '' && secrets.CROWDIN_PERSONAL_TOKEN != '' }}
@@ -132,20 +129,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Synchronize with Crowdin
+      - name: Upload source strings to Crowdin
         uses: crowdin/github-action@v3
         if: env.HAS_CROWDIN_SECRETS == 'true'
         with:
           upload_sources: true
           upload_translations: false
-          download_translations: true
-          create_pull_request: true
-          localization_branch_name: l10n_crowdin_translations
-          pull_request_title: "chore(i18n): update Crowdin translations"
-          pull_request_body: "Automated pull request with updated website translations from Crowdin."
-          pull_request_base_branch_name: main
+          download_translations: false
+          create_pull_request: false
           config: crowdin.yml
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
