@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "title": "aShell You · Android üzerinde PC gerekmeden ADB, shell ve fastboot",
+    "description": "Shizuku, root, Wi-Fi veya USB OTG ile Android'de ADB, shell ve fastboot komutlarını çalıştırın. Ekranları yansıtın, logcat okuyun ve bölümleri flaşlayın. Ücretsiz ve açık kaynaklı.",
+    "ogTitle": "aShell You · ADB parmaklarınızın ucunda",
+    "ogDescription": "Android için Shell, ADB ve fastboot. Shizuku, root, Wi-Fi veya USB OTG üzerinden ekranları yansıtın, logcat okuyun, bölümleri flaşlayın ve dosyaları taşıyın. Ücretsiz ve açık kaynaklı.",
+    "ogImageAlt": "aShell You: ADB parmaklarınızın ucunda. Manşetin yanındaki uygulama ana ekranı.",
+    "appSubCategory": "Android hata ayıklama aracı",
+    "operatingSystem": "Android 9.0 veya sonrası"
+  },
+  "schema": {
+    "features": {
+      "localAndWirelessAdb": "Shizuku, root, temel shell veya kablosuz hata ayıklama ile ADB ve shell komutları çalıştırın",
+      "remoteControl": "Wi-Fi veya USB OTG üzerinden diğer Android cihazları kontrol edin",
+      "mirroring": "scrcpy tabanlı ekran yansıtma ve kontrol",
+      "logcat": "Filtre profillerine sahip Logcat görüntüleyicisi",
+      "fastboot": "USB OTG üzerinden Fastboot flaşlama, silme ve yeniden başlatma",
+      "sideload": "OTA paketlerinin ADB sideload'u",
+      "fileBrowser": "Push ve pull destekli ADB dosya yöneticisi",
+      "quickTiles": "Komut çalıştıran Hızlı Ayarlar kutucukları",
+      "aiAgent": "Onay ile komut çalıştıran yapay zeka asistanı (GitHub derlemesi)",
+      "materialYou": "20 temel renk seçeneğiyle Material You temalandırması"
+    }
+  },
+  "nav": {
+    "skip": "İçeriğe atla",
+    "brandAria": "aShell You ana sayfası",
+    "primaryAria": "Birincil",
+    "features": "Özellikler",
+    "tour": "Tur",
+    "download": "İndir",
+    "githubAria": "GitHub'da aShell You"
+  },
+  "langSwitcher": {
+    "buttonAria": "Dili değiştir",
+    "menuAria": "Kullanılabilir diller",
+    "translateCta": "Crowdin'de çevirin",
+    "promptText": "Bu sayfa {language} dilinde kullanılabilir.",
+    "promptSwitch": "Değiştir",
+    "promptDismiss": "Dil önerisini yoksay"
+  },
+  "hero": {
+    "title": "ADB parmaklarınızın *ucunda.*",
+    "lede": "Bu telefonda veya herhangi bir başka Android cihazda shell, ADB ve fastboot komutları çalıştırın. Doğrudan cebinizden ekranları yansıtın, günlükleri okuyun, bölümleri flaşlayın ve dosyaları taşıyın.",
+    "downloadApk": "APK İndir",
+    "viewSource": "Kaynağı görüntüle",
+    "facts": "Ücretsiz ve açık kaynak · GPL-3.0 · Android 9 ve üzeri"
+  },
+  "numbers": {
+    "sectionAria": "Proje istatistikleri",
+    "stars": "GitHub yıldızları",
+    "downloads": "GitHub indirmeleri",
+    "contributors": "Katkıda Bulunanlar",
+    "languages": "Diller",
+    "compactThousand": "{n}B",
+    "compactMillion": "{n}Mn"
+  },
+  "home": {
+    "title": "Her şey evde başlar.",
+    "lede": "Uygulama, tüm giriş yollarıyla tek bir ekranda açılır. İşte kart kart o ekran.",
+    "groups": {
+      "adb": "ADB",
+      "fastboot": "Fastboot ve Kurtarma",
+      "utilities": "Araçlar"
+    },
+    "chips": {
+      "thisDevice": "Bu Cihaz",
+      "otherDevice": "Diğer cihaz"
+    },
+    "cards": {
+      "localAdb": {
+        "title": "Yerel ADB",
+        "status": "Shizuku, root veya temel shell",
+        "body": "Bu telefondaki komutlar. Shizuku başlatmada ısınır, böylece ilk komut anında başlar, root `su` üzerinden çalışır ve temel shell hiçbir şeye ihtiyaç duymaz."
+      },
+      "otgAdb": {
+        "title": "OTG üzerinden ADB",
+        "status": "Root veya Shizuku gerekmez",
+        "body": "OTG adaptörüyle başka bir Android cihazı sizinkine bağlayın. Shell, dosyalar, logcat, yansıtma, fastboot ve sideload işlemlerinin tümü kablo üzerinden çalışır."
+      },
+      "wirelessAdb": {
+        "title": "Kablosuz Hata Ayıklama ile ADB",
+        "body": "Kodu bir bildirime girerek bu telefonu kendisiyle eşleştirin ya da Wi-Fi ağınızdaki başka bir cihazı QR kodu veya altı haneli bir kodla eşleştirin. Android 11 ve üzeri. Kaydedilen cihazlar tek dokunuşla yeniden bağlanır ve `tcpip`, `reboot` ve `remount` gibi gerçek `adb` fiilleri de çalışır.",
+        "pairingGuide": "Eşleme kılavuzu",
+        "getStarted": "Başlayın"
+      },
+      "fastboot": {
+        "title": "Fastboot",
+        "status": "v8'de yenilikler",
+        "body": "Bölümleri flaşlayın, değişkenleri okuyun, kullanıcı verilerini silin ve sisteme, bootloader'a, recovery'ye veya fastbootd'ye yeniden başlatın."
+      },
+      "sideload": {
+        "title": "ADB Sideload",
+        "status": "v8'de yenilikler",
+        "body": "Recovery modundaki bir cihaza bir OTA ZIP dosyası gönderin. Siz diğer uygulamaları kullanırken ilerleme durumu bir bildirimde kalır."
+      },
+      "logcat": {
+        "title": "Logcat",
+        "status": "v8'de yenilikler",
+        "body": "Paket, etiket, PID ve seviyeye göre yığılmış filtre profilleriyle bu telefondan veya başka bir telefondan canlı günlükler."
+      },
+      "agent": {
+        "title": "ADB Asistanı",
+        "status": "v8'de yenilikler · GitHub derlemesi",
+        "body": "Sade bir dille sorun. Tanılamaları okur ve her biri onayınızı bekleyen komutlar çalıştırır."
+      }
+    }
+  },
+  "tour": {
+    "title": "Gerçek işler için tasarlandı.",
+    "lede": "v8 ön sürümünden dört ekran. Birini seçin.",
+    "tablistAria": "Özellik ekranları",
+    "shell": {
+      "tab": "Shell",
+      "headline": "ADB'yi bilen bir terminal.",
+      "body": "`logcat` ve `top` için sürekli çıktı, süreci durduran bir İptal et düğmesi ve yazarken komutlar, paket adları ile izinler için öneriler.",
+      "p1": "Çıktıyı arayın, kaydedin ve paylaşın",
+      "p2": "Yer işaretleri ve geçmiş",
+      "p3": "Hatalar kendi renkleriyle yazdırılır",
+      "alt": "Shizuku mod çipi ve komut alanının yanında bir AI düğmesiyle dumpsys battery çıktısını gösteren Shell ekranı"
+    },
+    "mirror": {
+      "tab": "Yansıt",
+      "headline": "Görün ve dokunun.",
+      "body": "USB veya Wi-Fi üzerinden başka bir cihazı yansıtın ve çoklu dokunma ile kontrol edin. Dokunmalar, kaydırmalar ve sıkıştırmalar doğrudan iletilir; tam ekran ise yüzen bir kontrolü elinizin altında tutar.",
+      "p1": "Güç, ses ve ekran görüntüsü tuşları",
+      "p2": "Sürükleyici tam ekran",
+      "p3": "scrcpy 4.1 üzerine kurulmuştur",
+      "alt": "Aşağıda gezinme ve donanım tuş çubuklarıyla, OTG üzerinden bir Pixel 7 Pro'yu kontrol eden ekran yansıtma"
+    },
+    "logcat": {
+      "tab": "Logcat",
+      "headline": "Okuyabileceğiniz günlükler.",
+      "body": "Uygulama değiştirdiğinizde devam eden ön plan hizmetinde logcat akışı sağlayın. Renk çubukları her seviyeyi işaretler ve filtre profilleri yığılır: bir uygulamayı dahil edin, gürültülü olanları hariç tutun.",
+      "p1": "Paket, etiket, PID veya TID'e göre filtreleyin",
+      "p2": "Duraklatın, devam ettirin ve arayın",
+      "p3": "Bu cihaz veya başka bir cihaz",
+      "alt": "Seviyeye göre renk kodlu satırlara ve bu cihaz ile diğer cihaz için sekmelere sahip Logcat ekranı"
+    },
+    "fastboot": {
+      "tab": "Fastboot",
+      "headline": "Dizüstü bilgisayar olmadan Fastboot.",
+      "body": "Bootloader modundaki bir cihazı takın ve kod adını, yuvasını ve kilit durumunu görün. Onaylamak için kaydırarak flaşlayın, değişkenleri okuyun, verileri silin veya ham komutlar için konsola düşün.",
+      "p1": "Herhangi bir bölümü flaşlayın",
+      "p2": "Verileri silin, değişkenleri alın",
+      "p3": "Herhangi bir moda yeniden başlatın",
+      "alt": "Bağlı bir cihazı, kilit açma durumunu ve Flaş, Değişkenleri al, Verileri sil ile Yeniden başlat seçenek kutucuklarını gösteren Fastboot paneli"
+    }
+  },
+  "more": {
+    "title": "Ve çok daha fazlası.",
+    "qs": {
+      "title": "Hızlı Ayarlar kutucukları",
+      "body": "Her biri Shizuku veya root aracılığıyla bir komut çalıştıran on adede kadar kutucuk. Deneyin: bir kutucuk ekleyin, ardından ona dokunun.",
+      "viewAria": "Kutucuklar demo görünümü",
+      "tilesTab": "Kutucuklar",
+      "logsTab": "Günlükler"
+    },
+    "files": {
+      "title": "Dosya Yöneticisi",
+      "body": "Gerçek ADB senkronizasyon aktarımlarıyla Wi-Fi veya OTG üzerinden push ve pull yapın. Çoklu seçim yapın, kopyalayın, kesin, yeniden adlandırın ve çakışma durumunda ne yapılacağına karar verin."
+    },
+    "backup": {
+      "title": "Zamanlanmış yedeklemeler",
+      "body": "Ayarlar, komutlar, yer işaretleri ve kutucuklar; şifreli bir dosyaya veya Google Drive'a. Günlük, haftalık veya aylık."
+    },
+    "lang": {
+      "title": "16 dil",
+      "foot": "Crowdin üzerinde topluluk tarafından çevrilmiştir ve uygulama içinden değiştirilebilir."
+    }
+  },
+  "qsDemo": {
+    "presets": {
+      "caffeine": "Kafein",
+      "fastAnimations": "Hızlı animasyonlar",
+      "darkMode": "Karanlık tema",
+      "adbWifi": "Wi-Fi üzerinden ADB",
+      "showTaps": "Dokunmaları göster",
+      "layoutBounds": "Düzen sınırları"
+    },
+    "on": "Aç",
+    "off": "Kapalı",
+    "slotLabel": "Kutucuk {n}",
+    "addSlotAria": "Kutucuk ekle {n}",
+    "totalExecutions": "Toplam çalıştırma",
+    "successRate": "Başarı oranı",
+    "recentActivity": "Son etkinlikler",
+    "filter": "Filtrele",
+    "success": "Başarılı",
+    "failed": "Başarısız",
+    "errorPrefix": "Hata: {message}",
+    "shizukuNotRunning": "Shizuku çalışmıyor",
+    "longAgo": "Çok önce"
+  },
+  "yours": {
+    "title": "Kendinize özel kılın.",
+    "lede": "Duvar kağıdınızdan Material You veya dokuz palet stili genelinde 20 temel renkten biri. Bir temel renk seçin ve bu sayfa, uygulamanın yaptığı gibi kendini yeniden temalandırsın.",
+    "seedsAria": "Uygulamadan temel renkler",
+    "seedAria": "Temel renk {n}",
+    "facts": "OLED için yüksek kontrastlı karanlık · 39 yazı tipi veya kendi yazı tipinizi içe aktarın · Dışarı aktarıp paylaşabileceğiniz renk şemaları"
+  },
+  "download": {
+    "title": "aShell You'yu edinin.",
+    "latestStable": "En son kararlı sürüm",
+    "githubTitle": "GitHub Sürümleri",
+    "githubBody": "ADB Asistanı ve Google Drive yedeklemesi dahil tam derleme. Yansıtma, logcat, fastboot ve sideload içeren v8 ön sürümleri önce buraya gelir.",
+    "downloadApk": "APK İndir",
+    "allReleases": "Tüm sürümler",
+    "fdroidTitle": "F-Droid",
+    "fdroidBody": "Kaynak kodundan F-Droid tarafından derlenmiş ve imzalanmıştır. Yapay zeka modülü ve Google Drive yedeklemesi olmadan gelir.",
+    "openFdroid": "F-Droid'i aç",
+    "izzyTitle": "IzzyOnDroid",
+    "izzyBody": "IzzyOnDroid deposu eklenmiş herhangi bir F-Droid istemcisi aracılığıyla güncellemeler.",
+    "openIzzy": "IzzyOnDroid'i aç",
+    "needTitle": "İhtiyacınız olanlar",
+    "needBody": "Android 9 veya üzeri. Kendi telefonunuzdaki komutlar için Shizuku, root veya kablosuz hata ayıklama kullanın. Başka bir cihaz için telefonunuzun ek bir şeye ihtiyacı yoktur: hedef cihazda USB veya kablosuz hata ayıklamayı etkinleştirmeniz yeterlidir.",
+    "wikiLink": "Viki üzerindeki kurulum kılavuzları",
+    "warnTitle": "Önce komutu bilin",
+    "warnBody": "aShell You gerçek izinlerle gerçek komutlar çalıştırır. Silinen bir bölüm silinmiş olarak kalır. ADB ve Linux komutları hakkında temel bilgi beklenmektedir."
+  },
+  "community": {
+    "title": "Açık kaynak olarak geliştirildi.",
+    "reportIssue": "Sorun bildir",
+    "translateCrowdin": "Crowdin'de çevirin",
+    "telegram": "Telegram",
+    "support": "Destek",
+    "buyMeACoffee": "Bana Bir Kahve Ismarla"
+  },
+  "footer": {
+    "backToTopAria": "Başa dön: aShell You",
+    "linksAria": "Altbilgi",
+    "github": "GitHub",
+    "wiki": "Viki",
+    "support": "Destek",
+    "privacy": "Gizlilik",
+    "terms": "Şartlar",
+    "license": "GPL-3.0",
+    "credit": "{author} tarafından tasarlandı ve geliştirildi · {email}"
+  }
+}

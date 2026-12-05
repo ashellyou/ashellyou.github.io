@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "title": "aShell You · 在 Android 上執行 ADB、Shell 與 Fastboot，無需電腦",
+    "description": "透過 Shizuku、Root、Wi-Fi 或 USB OTG 在 Android 上執行 ADB、Shell 與 Fastboot 指令。支援螢幕鏡像輸出、讀取 Logcat 及刷寫分割區。免費且開源。",
+    "ogTitle": "aShell You · ADB 盡在指尖",
+    "ogDescription": "適用於 Android 的 Shell、ADB 與 Fastboot。透過 Shizuku、Root、Wi-Fi 或 USB OTG 實現螢幕鏡像輸出、讀取 Logcat、刷寫分割區與傳輸檔案。免費且開源。",
+    "ogImageAlt": "aShell You：ADB 盡在指尖。標題旁的應用程式主畫面。",
+    "appSubCategory": "Android 偵錯工具",
+    "operatingSystem": "Android 9.0 或更新版本"
+  },
+  "schema": {
+    "features": {
+      "localAndWirelessAdb": "透過 Shizuku、Root、基本 Shell 或無線偵錯執行 ADB 與 Shell 指令",
+      "remoteControl": "透過 Wi-Fi 或 USB OTG 控制其他 Android 裝置",
+      "mirroring": "基於 scrcpy 的螢幕鏡像輸出與控制",
+      "logcat": "支援篩選設定檔的 Logcat 檢視器",
+      "fastboot": "透過 USB OTG 進行 Fastboot 刷寫、清除資料與重新開機",
+      "sideload": "ADB 側載 (Sideload) OTA 更新套件",
+      "fileBrowser": "支援 Push 與 Pull 的 ADB 檔案瀏覽器",
+      "quickTiles": "執行指令的快速設定磚",
+      "aiAgent": "透過核准來執行指令的 AI 助理（GitHub 組建）",
+      "materialYou": "具備 20 種種子色彩的 Material You 主題"
+    }
+  },
+  "nav": {
+    "skip": "跳至內容",
+    "brandAria": "aShell You 首頁",
+    "primaryAria": "主要色",
+    "features": "功能",
+    "tour": "導覽",
+    "download": "下載",
+    "githubAria": "aShell You 於 GitHub"
+  },
+  "langSwitcher": {
+    "buttonAria": "變更語言",
+    "menuAria": "可用語言",
+    "translateCta": "在 Crowdin 上翻譯",
+    "promptText": "此頁面提供 {language} 版本。",
+    "promptSwitch": "切換",
+    "promptDismiss": "關閉語言建議"
+  },
+  "hero": {
+    "title": "ADB 指令就在*指尖。*",
+    "lede": "在本機或任何其他 Android 裝置上執行 shell、ADB 和 fastboot 指令。隨時隨地鏡像螢幕、讀取記錄檔、刷寫分割區並移動檔案。",
+    "downloadApk": "下載 APK",
+    "viewSource": "檢視原始碼",
+    "facts": "免費且開源 · GPL-3.0 · Android 9 與更新版本"
+  },
+  "numbers": {
+    "sectionAria": "專案數據",
+    "stars": "GitHub 星標數",
+    "downloads": "GitHub 下載量",
+    "contributors": "貢獻者",
+    "languages": "語言",
+    "compactThousand": "{n}k",
+    "compactMillion": "{n}M"
+  },
+  "home": {
+    "title": "一切從首頁開始。",
+    "lede": "應用程式會以包含所有入口的單一畫面開啟。以下是該畫面的各個卡片。",
+    "groups": {
+      "adb": "ADB",
+      "fastboot": "Fastboot 與 Recovery",
+      "utilities": "工具"
+    },
+    "chips": {
+      "thisDevice": "此裝置",
+      "otherDevice": "其他裝置"
+    },
+    "cards": {
+      "localAdb": {
+        "title": "本機 ADB",
+        "status": "Shizuku、root 或基本 shell",
+        "body": "在此手機上執行指令。Shizuku 會在啟動時預先載入，讓第一個指令立即執行；root 透過 `su` 執行；基本 shell 則完全不需要任何權限。"
+      },
+      "otgAdb": {
+        "title": "透過 OTG 使用 ADB",
+        "status": "不需要 root 或 Shizuku",
+        "body": "使用 OTG 轉接線將另一部 Android 裝置連接到您的手機。Shell、檔案、logcat、鏡像、fastboot 和 sideload 全都可以透過傳輸線執行。"
+      },
+      "wirelessAdb": {
+        "title": "透過無線偵錯使用 ADB",
+        "body": "將此手機的程式碼輸入至通知中來與自己配對，或是使用 QR 圖碼或六位數代碼來與 Wi-Fi 上的其他裝置配對。適用於 Android 11 及更新版本。已儲存的裝置只需輕觸一下即可重新連線，且真正的 `adb` 動詞指令（如 `tcpip`、`reboot` 和 `remount`）也能正常運作。",
+        "pairingGuide": "配對指南",
+        "getStarted": "開始使用"
+      },
+      "fastboot": {
+        "title": "Fastboot",
+        "status": "v8 新功能",
+        "body": "刷寫分割區、讀取變數、清除使用者資料，以及重新啟動至系統、bootloader、recovery 或 fastbootd。"
+      },
+      "sideload": {
+        "title": "ADB Sideload",
+        "status": "v8 新功能",
+        "body": "將 OTA ZIP 傳送至 recovery 中的裝置。當您使用其他應用程式時，進度會顯示在通知中。"
+      },
+      "logcat": {
+        "title": "Logcat",
+        "status": "v8 新功能",
+        "body": "來自此手機或其他手機的即時記錄檔，支援依套件、標籤、PID 和層級進行堆疊篩選設定檔。"
+      },
+      "agent": {
+        "title": "ADB 助理",
+        "status": "v8 新功能 · GitHub 組建",
+        "body": "以簡單的文字詢問。它會讀取診斷資料並執行指令，每一個指令都會等待您的核准。"
+      }
+    }
+  },
+  "tour": {
+    "title": "為實際工作而打造。",
+    "lede": "來自 v8 預先發布版的四個畫面。請選擇一個。",
+    "tablistAria": "功能畫面",
+    "shell": {
+      "tab": "Shell",
+      "headline": "懂 ADB 的終端機。",
+      "body": "針對 `logcat` 和 `top` 持續輸出、可用於停止處理程序的「中止」按鈕，以及在您輸入時提供指令、套件名稱和權限的建議。",
+      "p1": "搜尋、儲存並分享輸出內容",
+      "p2": "書籤與歷史記錄",
+      "p3": "錯誤會以其專屬色彩列印",
+      "alt": "顯示 dumpsys battery 輸出內容的 Shell 畫面，指令欄位旁有 Shizuku 模式晶片和 AI 按鈕"
+    },
+    "mirror": {
+      "tab": "鏡像",
+      "headline": "親眼所見，觸手可及。",
+      "body": "透過 USB 或 Wi-Fi 鏡像另一部裝置並以多點觸控進行控制。點擊、滑動和雙指縮放直接生效，全螢幕模式則可讓懸浮控制項隨手可得。",
+      "p1": "電源、音量和截圖鍵",
+      "p2": "沉浸式全螢幕",
+      "p3": "基於 scrcpy 4.1 建構",
+      "alt": "透過 OTG 控制 Pixel 7 Pro 的鏡像畫面，下方有導覽和硬體按鍵列"
+    },
+    "logcat": {
+      "tab": "Logcat",
+      "headline": "您可以讀取的記錄檔。",
+      "body": "在前景服務中串流 logcat，當您切換應用程式時會持續執行。色彩條標示每個層級，且篩選設定檔可堆疊：包含某個應用程式，並排除吵雜的應用程式。",
+      "p1": "依套件、標籤、PID 或 TID 篩選",
+      "p2": "暫停、恢復與搜尋",
+      "p3": "此裝置或其他裝置",
+      "alt": "依層級採用色彩代碼列的 Logcat 畫面，並附有此裝置和其他裝置的頁籤"
+    },
+    "fastboot": {
+      "tab": "Fastboot",
+      "headline": "不需要筆記型電腦的 Fastboot。",
+      "body": "插入處於 bootloader 模式的裝置即可查看其代號、槽位和鎖定狀態。滑動即可確認刷寫、讀取變數、清除資料，或進入主控台執行原始指令。",
+      "p1": "刷寫任何分割區",
+      "p2": "清除資料、取得變數",
+      "p3": "重新啟動至任何模式",
+      "alt": "Fastboot 儀表板，顯示已連線的裝置、解鎖狀態以及「刷寫」、「取得變數」、「清除資料」和「重新啟動」選項磚"
+    }
+  },
+  "more": {
+    "title": "還有更多功能。",
+    "qs": {
+      "title": "快速設定磚",
+      "body": "最多十個磚，每一個都透過 Shizuku 或 root 執行指令。試試看：新增一個磚，然後點擊它。",
+      "viewAria": "磚示範檢視",
+      "tilesTab": "快速設定磚",
+      "logsTab": "記錄"
+    },
+    "files": {
+      "title": "檔案瀏覽器",
+      "body": "透過 Wi-Fi 或 OTG 進行推送與拉取，並具備真正的 ADB 同步傳輸功能。支援多重選取、複製、剪下、重新命名，並可決定發生衝突時的處理方式。"
+    },
+    "backup": {
+      "title": "排程備份",
+      "body": "設定、指令、書籤和磚，備份至加密檔案或 Google Drive。支援每日、每週或每月。"
+    },
+    "lang": {
+      "title": "16 種語言",
+      "foot": "由社群在 Crowdin 上翻譯，並可在應用程式內切換。"
+    }
+  },
+  "qsDemo": {
+    "presets": {
+      "caffeine": "螢幕常亮",
+      "fastAnimations": "快速動畫",
+      "darkMode": "深色主題",
+      "adbWifi": "無線 ADB",
+      "showTaps": "顯示觸控操作",
+      "layoutBounds": "版面配置界線"
+    },
+    "on": "開啟",
+    "off": "關閉",
+    "slotLabel": "快速設定磚 {n}",
+    "addSlotAria": "新增快速設定磚 {n}",
+    "totalExecutions": "執行總次數",
+    "successRate": "成功率",
+    "recentActivity": "最近活動",
+    "filter": "篩選",
+    "success": "成功",
+    "failed": "失敗",
+    "errorPrefix": "錯誤：{message}",
+    "shizukuNotRunning": "Shizuku 尚未執行",
+    "longAgo": "很久以前"
+  },
+  "yours": {
+    "title": "打造專屬於您的風格。",
+    "lede": "使用桌布的 Material You 色彩，或九種調色盤風格中的 20 種種子色彩之一。挑選一個種子色彩，此頁面就會像應用程式一樣重新套用主題。",
+    "seedsAria": "來自應用程式的種子色彩",
+    "seedAria": "種子色彩 {n}",
+    "facts": "適用於 OLED 的高對比深色模式 · 39 種字型或匯入您自己的字型 · 可匯出與分享的色彩配置"
+  },
+  "download": {
+    "title": "取得 aShell You。",
+    "latestStable": "最新穩定版",
+    "githubTitle": "GitHub 發布版本",
+    "githubBody": "完整的組建，包含 ADB Agent 和 Google Drive 備份。具備鏡像、logcat、fastboot 和 sideload 的 v8 預先發布版會優先在這裡推出。",
+    "downloadApk": "下載 APK",
+    "allReleases": "所有發布版本",
+    "fdroidTitle": "F-Droid",
+    "fdroidBody": "由 F-Droid 從原始碼建構並簽署。出貨時不包含 AI 模組和 Google Drive 備份。",
+    "openFdroid": "開啟 F-Droid",
+    "izzyTitle": "IzzyOnDroid",
+    "izzyBody": "透過已新增 IzzyOnDroid 軟體源的任何 F-Droid 用戶端進行更新。",
+    "openIzzy": "開啟 IzzyOnDroid",
+    "needTitle": "您需要準備什麼",
+    "needBody": "Android 9 或更新版本。若要在自己的手機上執行指令，請使用 Shizuku、root 或無線偵錯。若要針對其他裝置，您的手機不需要任何額外設定：只需在目標裝置上啟用 USB 或無線偵錯即可。",
+    "wikiLink": "Wiki 上的設定指南",
+    "warnTitle": "請先了解指令",
+    "warnBody": "aShell You 會以真實權限執行真實指令。被清除的分割區將無法復原。預期使用者具備 ADB 和 Linux 指令的基本知識。"
+  },
+  "community": {
+    "title": "公開打造。",
+    "reportIssue": "回報問題",
+    "translateCrowdin": "在 Crowdin 上翻譯",
+    "telegram": "Telegram",
+    "support": "支援",
+    "buyMeACoffee": "Buy Me a Coffee"
+  },
+  "footer": {
+    "backToTopAria": "返回頂端：aShell You",
+    "linksAria": "頁尾",
+    "github": "GitHub",
+    "wiki": "Wiki",
+    "support": "支援",
+    "privacy": "隱私權",
+    "terms": "條款",
+    "license": "GPL-3.0",
+    "credit": "由 {author} 設計與開發 · {email}"
+  }
+}
