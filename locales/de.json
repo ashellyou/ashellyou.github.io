@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "title": "aShell Sie · ADB, Shell und fastboot auf Android, kein PC benötigt",
+    "description": "Führen Sie ADB, Shell und fastboot Befehle auf Android mit Shizuku, root, Wi-Fi oder USB OTG aus. Spiegelbildschirme, Logcat und Flash-Partitionen. Kostenlos und quelloffen.",
+    "ogTitle": "aShell Sie · ADB an Ihren Fingerspitzen",
+    "ogDescription": "Shell, ADB und fastboot für Android. Spiegeln Sie Bildschirme, lesen Sie Logcat, Flash-Partitionen und verschieben Sie Dateien über Shizuku, Root, Wi-Fi oder USB OTG.",
+    "ogImageAlt": "aShell You: ADB an Ihren Fingerspitzen. Der App-Startbildschirm neben der Überschrift.",
+    "appSubCategory": "Android Debugging-Werkzeug",
+    "operatingSystem": "Android 9.0 oder höher"
+  },
+  "schema": {
+    "features": {
+      "localAndWirelessAdb": "Führe ADB- und Shell-Befehle mit Shizuku, root, Basic Shell oder Wireless Debugging aus",
+      "remoteControl": "Andere Android-Geräte über Wi-Fi oder USB OTG steuern",
+      "mirroring": "Bildschirmspiegelung und -steuerung basierend auf scrcpy",
+      "logcat": "Logcat Viewer mit Filter-Profilen",
+      "fastboot": "Schnellstartblinkung, wischen und neustarten über USB OTG",
+      "sideload": "ADB-Seitenlade der OTA Pakete",
+      "fileBrowser": "ADB-Datei-Browser mit Push- und Pull-Funktion",
+      "quickTiles": "Schnelleinstellungen Kacheln, die Befehle ausführen",
+      "aiAgent": "KI-Assistent, der Befehle mit Genehmigung (GitHub Build) ausgeführt",
+      "materialYou": "Material, das Sie Themes mit 20 Seed-Farben erstellen"
+    }
+  },
+  "nav": {
+    "skip": "Zum Inhalt springen",
+    "brandAria": "aShell du zu Hause",
+    "primaryAria": "Primär",
+    "features": "Eigenschaften",
+    "tour": "Tour",
+    "download": "Download",
+    "githubAria": "aShell dich auf GitHub"
+  },
+  "langSwitcher": {
+    "buttonAria": "Sprache ändern",
+    "menuAria": "Verfügbare Sprachen",
+    "translateCta": "Auf Crowdin übersetzen",
+    "promptText": "Diese Seite ist in {language} verfügbar.",
+    "promptSwitch": "Wechseln",
+    "promptDismiss": "Sprachvorschlag verwerfen"
+  },
+  "hero": {
+    "title": "ADB an Ihren *Fingertipps. *",
+    "lede": "Führen Sie Shell, ADB und Schnellstart-Befehle auf diesem Telefon oder jedem anderen Android-Gerät aus. Spiegeln Sie Bildschirme, lesen Sie Protokolle, Flash-Partitionen und verschieben Sie Dateien direkt aus Ihrer Tasche.",
+    "downloadApk": "APK herunterladen",
+    "viewSource": "Quelle anzeigen",
+    "facts": "Kostenlose und Open Source · GPL-3.0 · Android 9 und neuer"
+  },
+  "numbers": {
+    "sectionAria": "Projektnummern",
+    "stars": "GitHub stars",
+    "downloads": "Downloads auf GitHub",
+    "contributors": "Mitwirkende",
+    "languages": "Sprachen",
+    "compactThousand": "{n}k",
+    "compactMillion": "{n}M"
+  },
+  "home": {
+    "title": "Alles beginnt zu Hause.",
+    "lede": "Die App öffnet sich auf einem Bildschirm mit jeder Hinsicht. Hier ist der Bildschirm, die Karte per Karte.",
+    "groups": {
+      "adb": "ADB",
+      "fastboot": "Schnellstart & Wiederherstellung",
+      "utilities": "Hilfsmittel"
+    },
+    "chips": {
+      "thisDevice": "Dieses Gerät",
+      "otherDevice": "Anderes Gerät"
+    },
+    "cards": {
+      "localAdb": {
+        "title": "Lokales ADB",
+        "status": "Shizuku, Wurzel oder einfache Shell",
+        "body": "Befehle auf diesem Telefon. Shizuku wärmt sich beim Start auf, so dass der erste Befehl sofort beginnt, root durchgeht `su`, und grundlegende Shell braucht gar nichts."
+      },
+      "otgAdb": {
+        "title": "ADB via OTG",
+        "status": "Keine Wurzel oder Shizuku benötigt",
+        "body": "Schließen Sie ein anderes Android-Gerät mit einem OTG-Adapter in Ihr Gerät ein. Shell, Dateien, Logcat, Spiegelung, Schnellstart und Seitenstart laufen über das Kabel."
+      },
+      "wirelessAdb": {
+        "title": "ADB via Wireless Debugging",
+        "body": "Verbinde dieses Telefon mit sich selbst, indem du den Code in eine Benachrichtigung eingibst, oder koppeln Sie ein anderes Gerät auf Ihrem Wi-Fi mit einem QR-Code oder einem sechsstelligen Code. Android 11 und neuer. Gespeicherte Geräte verbinden sich mit einem Fingertipp, und echte \"adb\" Verben wie `tcpip`, `reboot` und `remount` funktionieren auch.",
+        "pairingGuide": "Pairing guide",
+        "getStarted": "Los geht's"
+      },
+      "fastboot": {
+        "title": "Fastboot",
+        "status": "Neu in v8",
+        "body": "Flash-Partitionen, Lese-Variablen, Benutzerdaten löschen und Neustart ins System, Bootloader, Recovery oder Schnellstart."
+      },
+      "sideload": {
+        "title": "ADB Sideload",
+        "status": "Neu in v8",
+        "body": "Senden Sie ein OTA ZIP an ein Gerät in der Recovery. Der Fortschritt bleibt in einer Benachrichtigung, während Sie andere Apps verwenden."
+      },
+      "logcat": {
+        "title": "Logcat",
+        "status": "Neu in v8",
+        "body": "Live-Logs von diesem oder anderen Telefon mit gestapelten Filter-Profilen nach Paket, Tag, PID und Ebene."
+      },
+      "agent": {
+        "title": "ADB-Agent",
+        "status": "Neu in v8 · GitHub Build",
+        "body": "Fragen Sie nach einfachen Worten: Es liest die Diagnose und führt Befehle aus, jeder wartet auf Ihre Zustimmung."
+      }
+    }
+  },
+  "tour": {
+    "title": "Erstellt für echte Arbeit.",
+    "lede": "Vier Bildschirme aus dem v8 Pre-Release.",
+    "tablistAria": "Objektbildschirme",
+    "shell": {
+      "tab": "Schale",
+      "headline": "Ein Terminal, das ADB kennt.",
+      "body": "Kontinuierliche Ausgabe für `logcat` und `top`, eine Abbrechen-Schaltfläche, die den Prozess stoppt, und Vorschläge für Befehle, Paketnamen und Berechtigungen während des Schreibens.",
+      "p1": "Suchen, speichern und Ausgabe teilen",
+      "p2": "Lesezeichen und Verlauf",
+      "p3": "Fehler in der eigenen Farbe",
+      "alt": "Shell-Bildschirm zeigt die Ausgabe der Dumpsys-Batterie, mit dem Shizuku-Modus Chip und einer KI Taste neben dem Befehlsfeld"
+    },
+    "mirror": {
+      "tab": "Spiegeln",
+      "headline": "Sehen Sie es und berühren es.",
+      "body": "Spiegeln Sie ein anderes Gerät über USB oder Wi-Fi und steuern Sie es mit Multitouch. Tippen, Wischen und Pinches gehen gerade durch und Vollbild hält eine schwebende Steuerung in Reichweite.",
+      "p1": "Power, Lautstärke und Screenshot Tasten",
+      "p2": "Vollbild-Vollbild",
+      "p3": "Built auf scrcpy 4.1",
+      "alt": "Spiegeln Sie den Bildschirm mit der Steuerung eines Pixel 7 Pro über OTG mit Navigations- und Hardware-Tasten unten"
+    },
+    "logcat": {
+      "tab": "Logcat",
+      "headline": "Protokolle, die Sie lesen können.",
+      "body": "Streame Logcat in einem Vordergrund-Dienst, der beim App-Wechseln immer weiter läuft. Farbbalken markieren jede Ebene und Filter-Profile stapeln: enthalten eine App, ausgenommen die lautstarken.",
+      "p1": "Nach Paket, Tag, PID oder TID filtern",
+      "p2": "Pause, Fortsetzen und suchen",
+      "p3": "Dieses oder ein anderes Gerät",
+      "alt": "Logcat Bildschirm mit farbenkodierten Zeilen nach Ebene und Tabs für dieses Gerät und andere Geräte"
+    },
+    "fastboot": {
+      "tab": "Fastboot",
+      "headline": "Schnellstart ohne Laptop.",
+      "body": "Schließen Sie ein Gerät im Bootloader-Modus an und sehen Sie seinen Codenamen, Slot und Sperr-Status. Mit einer Folie zum Bestätigen, Variablen lesen, Daten löschen oder auf die Konsole für rohe Befehle drücken.",
+      "p1": "Jede Partition blinken",
+      "p2": "Lösche Daten, erhalte Variablen",
+      "p3": "Neustart in jeden Modus",
+      "alt": "Schnellstart-Dashboard zeigt ein angeschlossenes Gerät an, entsperren Sie Status und Flash, holen Sie Variablen, löschen Sie Daten und Neustart-Optionen Kacheln"
+    }
+  },
+  "more": {
+    "title": "Und vieles mehr.",
+    "qs": {
+      "title": "Schnelleinstellungen Kacheln",
+      "body": "Bis zu zehn Kacheln führen jeweils einen Befehl durch Shizuku oder root aus. Versuchen Sie es: Fügen Sie eine Kachel hinzu und tippen Sie darauf.",
+      "viewAria": "Kachel-Demo-Ansicht",
+      "tilesTab": "Kacheln",
+      "logsTab": "Logs"
+    },
+    "files": {
+      "title": "Datei-Browser",
+      "body": "Push and pull over Wi-Fi or OTG with real ADB sync transfers. Multi-select, kopieren, schneiden, umbenennen und entscheiden, was bei Konflikten passiert."
+    },
+    "backup": {
+      "title": "Geplante Sicherungen",
+      "body": "Einstellungen, Befehle, Lesezeichen und Kacheln zu einer verschlüsselten Datei oder Google Drive. Täglich, wöchentlich oder monatlich."
+    },
+    "lang": {
+      "title": "16 Sprachen",
+      "foot": "Übersetzt von der Community auf Crowdin und wechselbar innerhalb der App."
+    }
+  },
+  "qsDemo": {
+    "presets": {
+      "caffeine": "Caffeine",
+      "fastAnimations": "Schnelle Animationen",
+      "darkMode": "Dunkler Modus",
+      "adbWifi": "ADB über Wi-Fi",
+      "showTaps": "Tippen anzeigen",
+      "layoutBounds": "Layoutgrenzen"
+    },
+    "on": "An",
+    "off": "Aus",
+    "slotLabel": "{n} Kacheln",
+    "addSlotAria": "Kachel {n} hinzufügen",
+    "totalExecutions": "Gesamte Ausführung",
+    "successRate": "Erfolgsrate",
+    "recentActivity": "Letzte Aktivitäten",
+    "filter": "Filtern",
+    "success": "Erfolg",
+    "failed": "Fehler",
+    "errorPrefix": "Fehler: {message}",
+    "shizukuNotRunning": "Shizuku läuft nicht",
+    "longAgo": "Vor langer Zeit"
+  },
+  "yours": {
+    "title": "Machen Sie es zu Ihnen.",
+    "lede": "Material Sie aus Ihrem Wallpaper, oder einer von 20 Samenfarben in neun Paletten-Stilen. Wählen Sie einen Seed und diese Seite erneuert die Themes selbst, wie die App es tut.",
+    "seedsAria": "Seed-Farben von der App",
+    "seedAria": "Seed Farbe {n}",
+    "facts": "Hoher Kontrast dunkel für OLED · 39 Schriftarten oder importieren Sie Ihre eigenen · Farbschemata die Sie exportieren und teilen können"
+  },
+  "download": {
+    "title": "Hol dir aShell du.",
+    "latestStable": "Neueste stabil",
+    "githubTitle": "GitHub Versionen",
+    "githubBody": "Die komplette Version inklusive ADB Agent und Google Drive Backup.",
+    "downloadApk": "APK herunterladen",
+    "allReleases": "Alle Veröffentlichungen",
+    "fdroidTitle": "F-Droid",
+    "fdroidBody": "Erstellt und signiert von F-Droid aus der Quelle. Versand ohne KI-Modul und Google Drive-Sicherung.",
+    "openFdroid": "Open F-Droid",
+    "izzyTitle": "IzzyOnDroid",
+    "izzyBody": "Aktualisierungen durch jeden F-Droid-Client mit dem IzzyOnDroid-Repository hinzugefügt.",
+    "openIzzy": "IzzyOnDroid öffnen",
+    "needTitle": "Was du brauchst",
+    "needBody": "Android 9 oder neuer. Für Befehle auf Ihrem eigenen Handy verwenden Sie Shizuku, root oder Wireless Debugging. Für ein anderes Gerät braucht Ihr Telefon nichts Besonderes: Aktivieren Sie einfach USB oder drahtlose Debugging auf dem Ziel.",
+    "wikiLink": "Anleitung im Wiki einrichten",
+    "warnTitle": "Den Befehl zuerst kennen",
+    "warnBody": "aShell Sie führen echte Befehle mit echten Berechtigungen aus. Eine gelöschte Partition bleibt entfernt. Grundlegendes Wissen über ADB- und Linux-Befehle wird erwartet."
+  },
+  "community": {
+    "title": "Gebaut in der Öffnung.",
+    "reportIssue": "Ein Problem melden",
+    "translateCrowdin": "Auf Crowdin übersetzen",
+    "telegram": "Telegramm",
+    "support": "Unterstützung",
+    "buyMeACoffee": "Kaufe mir einen Kaffee"
+  },
+  "footer": {
+    "backToTopAria": "Zurück nach oben: aShell Sie",
+    "linksAria": "Fußzeile",
+    "github": "GitHub",
+    "wiki": "Wiki",
+    "support": "Unterstützung",
+    "privacy": "Privatsphäre",
+    "terms": "Begriffe",
+    "license": "GPL-3.0",
+    "credit": "Entworfen und entwickelt von {author} · {email}"
+  }
+}

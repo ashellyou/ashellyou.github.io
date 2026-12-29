@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "title": "Insignia Usted · ADB, shell y fastboot en Android, no necesita un PC",
+    "description": "Ejecute comandos ADB, shell y fastboot en Android con Shizuku, root, Wi-Fi o USB OTG. Pantallas de espejo, leer logcat y particiones flash. Gratis y de código abierto.",
+    "ogTitle": "Infierno Tú · ADB al alcance de la mano",
+    "ogDescription": "Shell, ADB y fastboot para Android. Las pantallas de espejo, leer logcat, particiones flash y mover archivos sobre Shizuku, raíz, Wi-Fi o USB OTG. Libre y de código abierto.",
+    "ogImageAlt": "Tú quieres: ADB al alcance de la mano. La pantalla de inicio de la aplicación al lado de la cabeza.",
+    "appSubCategory": "Herramienta de depuración de Android",
+    "operatingSystem": "Android 9.0 o posterior"
+  },
+  "schema": {
+    "features": {
+      "localAndWirelessAdb": "Ejecutar comandos ADB y shell con Shizuku, root, shell básico o depuración inalámbrica",
+      "remoteControl": "Controla otros dispositivos Android a través de Wi-Fi o USB OTG",
+      "mirroring": "Replicación de pantalla y control basado en scrcpy",
+      "logcat": "Visor Logcat con perfiles de filtro",
+      "fastboot": "Flashear de arranque rápido, borrar y reiniciar a través de USB OTG",
+      "sideload": "Carga lateral ADB de los paquetes OTA",
+      "fileBrowser": "Navegador de archivos ADB con push y pull",
+      "quickTiles": "Ajustes rápidos que ejecutan comandos",
+      "aiAgent": "Asistente de IA que ejecuta comandos con aprobación (build de GitHub)",
+      "materialYou": "Material que temes con 20 colores de semilla"
+    }
+  },
+  "nav": {
+    "skip": "Ir al contenido",
+    "brandAria": "Infierno Tú casa",
+    "primaryAria": "Principal",
+    "features": "Características",
+    "tour": "Visita",
+    "download": "Descargar",
+    "githubAria": "Adiós en GitHub"
+  },
+  "langSwitcher": {
+    "buttonAria": "Cambiar idioma",
+    "menuAria": "Idiomas disponibles",
+    "translateCta": "Traducir en Crowdin",
+    "promptText": "Esta página está disponible en {language}.",
+    "promptSwitch": "Cambiar",
+    "promptDismiss": "Descartar sugerencia de idioma"
+  },
+  "hero": {
+    "title": "ADB en sus *puntas de los dedos*",
+    "lede": "Ejecutar comandos de shell, ADB y fastboot en este teléfono o cualquier otro dispositivo Android. Pantallas de espejo, leer registros, particiones flash y mover archivos, directamente desde su bolsillo.",
+    "downloadApk": "Descargar APK",
+    "viewSource": "Ver fuente",
+    "facts": "Libre y de código abierto · GPL-3.0 · Android 9 y más reciente"
+  },
+  "numbers": {
+    "sectionAria": "Números de proyecto",
+    "stars": "GitHub stars",
+    "downloads": "Descargas en GitHub",
+    "contributors": "Colaboradores",
+    "languages": "Idiomas",
+    "compactThousand": "{n}k",
+    "compactMillion": "{n}M"
+  },
+  "home": {
+    "title": "Todo comienza en casa.",
+    "lede": "La aplicación se abre en una pantalla con todos los sentidos. Aquí está la pantalla, tarjeta por tarjeta.",
+    "groups": {
+      "adb": "ADB",
+      "fastboot": "Rápido y recuperación",
+      "utilities": "Utilidades"
+    },
+    "chips": {
+      "thisDevice": "Este dispositivo",
+      "otherDevice": "Otro dispositivo"
+    },
+    "cards": {
+      "localAdb": {
+        "title": "ADB local",
+        "status": "Shizuku, raíz o shell básico",
+        "body": "Comandos en este teléfono. Shizuku se calienta al iniciar así que el primer comando comienza al instante, el root pasa por `su`, y el shell básico no necesita nada en absoluto."
+      },
+      "otgAdb": {
+        "title": "ADB vía OTG",
+        "status": "No se necesita root o Shizuku",
+        "body": "Conecta otro dispositivo Android al tuyo con un adaptador OTG. El shell, los archivos, el logcat, la réplica, el arranque rápido y la carga lateral corren por el cable."
+      },
+      "wirelessAdb": {
+        "title": "ADB a través de depuración inalámbrica",
+        "body": "Emparejar este teléfono con sí mismo escribiendo el código en una notificación, o emparejar otro dispositivo en tu Wi-Fi con un código QR o un código de seis dígitos. Android 11 y más reciente. Dispositivos guardados reconectan con un solo toque, y verbos reales 'adb' como 'tcpip', 'reboot' y 'remount' también funcionan.",
+        "pairingGuide": "Pairing guide",
+        "getStarted": "Empezar"
+      },
+      "fastboot": {
+        "title": "Fastboot",
+        "status": "Nuevo en v8",
+        "body": "Particiones Flash, variables de lectura, borra los datos del usuario y reinicia el sistema, cargador de arranque, recuperación o fastbootd."
+      },
+      "sideload": {
+        "title": "Carga lateral ADB",
+        "status": "Nuevo en v8",
+        "body": "Enviar un ZIP OTA a un dispositivo de recuperación. Progreso permanece en una notificación mientras utiliza otras aplicaciones."
+      },
+      "logcat": {
+        "title": "Logcat",
+        "status": "Nuevo en v8",
+        "body": "Registros en vivo desde este teléfono u otro, con perfiles de filtro apilados por paquete, etiqueta, PID y nivel."
+      },
+      "agent": {
+        "title": "Agente ADB",
+        "status": "Nuevo en v8 · build de GitHub",
+        "body": "Pregunte con palabras claras. Lee el diagnóstico y ejecuta comandos, cada uno esperando su aprobación."
+      }
+    }
+  },
+  "tour": {
+    "title": "Construido para un trabajo real.",
+    "lede": "Cuatro pantallas del pre-lanzamiento v8. Escoja una.",
+    "tablistAria": "Pantallas de características",
+    "shell": {
+      "tab": "Concha",
+      "headline": "Un terminal que conoce ADB.",
+      "body": "Salida continua para `logcat` y `top`, un botón Abort que detiene el proceso, y sugerencias para comandos, nombres de paquetes y permisos mientras escribes.",
+      "p1": "Buscar, guardar y compartir salida",
+      "p2": "Marcadores e historial",
+      "p3": "Los errores imprimen en su propio color",
+      "alt": "Pantalla Shell que muestra la salida de la batería dumpppsys, con el chip del modo Shizuku y un botón de IA al lado del campo de comandos"
+    },
+    "mirror": {
+      "tab": "Mirror",
+      "headline": "Ver y tocarlo.",
+      "body": "Mirror otro dispositivo a través de USB o Wi-Fi y controlarlo con un toque múltiple. Toques, paseos y pellizcos van rectos a través de la pantalla completa mantiene un control flotante al alcance de la mano.",
+      "p1": "Teclas de potencia, volumen y captura de pantalla",
+      "p2": "Pantalla completa inmersiva",
+      "p3": "Construido en scrcpy 4.1",
+      "alt": "Pantalla de espejo controlando un Pixel 7 Pro sobre OTG, con barras de navegación y teclas de hardware debajo"
+    },
+    "logcat": {
+      "tab": "Logcat",
+      "headline": "Registros que puedes leer.",
+      "body": "Transmita logcat en un servicio de primer plano que sigue funcionando cuando cambia de aplicaciones. Las barras de color marcan cada nivel, y la pila de perfiles de filtros: incluyen una aplicación, excluyen las que son ruidosas.",
+      "p1": "Filtrar por paquete, etiqueta, PID o TID",
+      "p2": "Pausar, reanudar y buscar",
+      "p3": "Este dispositivo u otro",
+      "alt": "Pantalla Logcat con filas codificadas por color por nivel y pestañas para este dispositivo y otro dispositivo"
+    },
+    "fastboot": {
+      "tab": "Fastboot",
+      "headline": "Rápido arranque sin la computadora portátil.",
+      "body": "Conecte un dispositivo en modo cargador de arranque y vea su nombre de código, ranura y estado de bloqueo. Flashear con una diapositiva para confirmar, leer variables, borrar datos o pasar a la consola para comandos crudos.",
+      "p1": "Flashear cualquier partición",
+      "p2": "Borrar datos, obtener variables",
+      "p3": "Reiniciar a cualquier modo",
+      "alt": "Panel de inicio rápido mostrando un dispositivo conectado, estado de desbloqueo y flash, Obtener variables, Borrar datos y reiniciar opciones"
+    }
+  },
+  "more": {
+    "title": "Y mucho más.",
+    "qs": {
+      "title": "Ajustes rápidos",
+      "body": "Hasta diez azulejos, cada uno ejecutando un comando a través de Shizuku o raíz. Pruébalo: añadir un azulejo, luego pulsarlo.",
+      "viewAria": "Vista demo de baldosas",
+      "tilesTab": "Baldosas",
+      "logsTab": "Registros"
+    },
+    "files": {
+      "title": "Navegador de archivos",
+      "body": "Push y pull over Wi-Fi o OTG con transferencias reales de sincronización ADB. Multi-seleccionar, copiar, cortar, renombrar y decidir lo que sucede en conflictos."
+    },
+    "backup": {
+      "title": "Respaldos programados",
+      "body": "Configuración, comandos, marcadores y azulejos, a un archivo cifrado o a Google Drive. Diario, semanal o mensualmente."
+    },
+    "lang": {
+      "title": "16 idiomas",
+      "foot": "Traducido por la comunidad en Crowdin y cambiable dentro de la aplicación."
+    }
+  },
+  "qsDemo": {
+    "presets": {
+      "caffeine": "Caffeine",
+      "fastAnimations": "Animaciones rápidas",
+      "darkMode": "Modo oscuro",
+      "adbWifi": "ADB por Wi-Fi",
+      "showTaps": "Mostrar toques",
+      "layoutBounds": "Límites de diseño"
+    },
+    "on": "En",
+    "off": "Apagado",
+    "slotLabel": "{n} mosaico",
+    "addSlotAria": "Añadir baldosa {n}",
+    "totalExecutions": "Total de ejecuciones",
+    "successRate": "Tasa de éxito",
+    "recentActivity": "Actividad reciente",
+    "filter": "Filtro",
+    "success": "Éxito",
+    "failed": "Fallo",
+    "errorPrefix": "Error: {message}",
+    "shizukuNotRunning": "Shizuku no está ejecutándose",
+    "longAgo": "Hace mucho tiempo"
+  },
+  "yours": {
+    "title": "Hazlo tuyo.",
+    "lede": "Material Usted de su fondo de pantalla, o uno de 20 colores de semillas a través de nueve estilos de paleta. Escoge una semilla y esta página vuelve a temas en sí misma como lo hace la aplicación.",
+    "seedsAria": "Colores de semillas de la aplicación",
+    "seedAria": "Color semilla {n}",
+    "facts": "Oscuridad de alto contraste para OLED · 39 fuentes, o importar sus propios esquemas de color que puede exportar y compartir"
+  },
+  "download": {
+    "title": "Obtén el infierno.",
+    "latestStable": "Último estable",
+    "githubTitle": "Publicaciones de GitHub",
+    "githubBody": "The full build, including the ADB Agent and Google Drive backup. v8 pre-release with mirror, logcat, fastboot and sideload land here first.",
+    "downloadApk": "Descargar APK",
+    "allReleases": "Todas las versiones",
+    "fdroidTitle": "F-Droid",
+    "fdroidBody": "Construido y firmado por F-Droid desde la fuente. Naves sin el módulo IA y copia de seguridad de Google Drive.",
+    "openFdroid": "Open F-Droid",
+    "izzyTitle": "IzzyOnDroid",
+    "izzyBody": "Actualiza a través de cualquier cliente F-Droid con el repositorio IzzyOnDroid añadido.",
+    "openIzzy": "Abrir IzzyOnDroid",
+    "needTitle": "Lo que necesitas",
+    "needBody": "Android 9 o posterior. Para comandos en tu propio teléfono, usa Shizuku, raíz o depuración inalámbrica. Para otro dispositivo, el teléfono no necesita nada adicional: basta con activar la depuración USB o inalámbrica en el objetivo.",
+    "wikiLink": "Configurar guías en el wiki",
+    "warnTitle": "Conozca primero el comando",
+    "warnBody": "El infierno ejecuta comandos reales con permisos reales. Una partición borrada permanece borrada. Se espera un conocimiento básico de los comandos ADB y Linux."
+  },
+  "community": {
+    "title": "Construido al aire libre.",
+    "reportIssue": "Reportar un problema",
+    "translateCrowdin": "Traducir en Crowdin",
+    "telegram": "Telegram",
+    "support": "Soporte",
+    "buyMeACoffee": "Comprarme un Coffee"
+  },
+  "footer": {
+    "backToTopAria": "Volver a arriba: Infierno Tú",
+    "linksAria": "Pie",
+    "github": "GitHub",
+    "wiki": "Wiki",
+    "support": "Soporte",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "license": "GPL-3.0",
+    "credit": "Diseñado y desarrollado por {author} · {email}"
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "title": "aShell You · ADB, shell and fastboot on Android, no PC need",
+    "description": "Shizuku、root、Wi-FiまたはUSB OTGを使用してAndroid上でADB、シェル、およびfastbootコマンドを実行します。 ミラースクリーン、logcatとフラッシュパーティションを読む。無料でオープンソース。",
+    "ogTitle": "aShell You · ADB at your fingtips",
+    "ogDescription": "Android用シェル、ADBとfastboot。 ミラースクリーン、ログキャット、フラッシュパーティションを読み取り、静久、ルート、Wi-FiまたはUSB OTG上でファイルを移動します。",
+    "ogImageAlt": "AShell You:あなたの指先でADB。 見出しの横にあるアプリのホーム画面。",
+    "appSubCategory": "Androidデバッグツール",
+    "operatingSystem": "Android 9.0 以降"
+  },
+  "schema": {
+    "features": {
+      "localAndWirelessAdb": "静久、ルート、ベーシックシェル、ワイヤレスデバッグでADBとシェルコマンドを実行します",
+      "remoteControl": "Wi-FiまたはUSB OTG経由で他のAndroidデバイスを制御する",
+      "mirroring": "scrcpy に基づくスクリーンミラーリングと制御",
+      "logcat": "フィルタープロファイルでログキャットビューアを使用",
+      "fastboot": "ファストブートの書き込み、USB OTG 経由でワイプして再起動",
+      "sideload": "ADB sideload of OTA packages",
+      "fileBrowser": "プッシュアンドプルのADBファイルブラウザー",
+      "quickTiles": "コマンドを実行するクイック設定タイル",
+      "aiAgent": "承認を得てコマンドを実行する AI アシスタント (GitHub ビルド)",
+      "materialYou": "Material You theming with 20 seed colors"
+    }
+  },
+  "nav": {
+    "skip": "コンテンツにスキップ",
+    "brandAria": "aShell You home",
+    "primaryAria": "プライマリ（プライマリ）",
+    "features": "特徴",
+    "tour": "ツアー",
+    "download": "ダウンロード",
+    "githubAria": "aShell You on GitHub"
+  },
+  "langSwitcher": {
+    "buttonAria": "言語の変更",
+    "menuAria": "利用可能な言語",
+    "translateCta": "Crowdin で翻訳",
+    "promptText": "このページは {language} で利用できます。",
+    "promptSwitch": "切り替え",
+    "promptDismiss": "言語の提案を却下する"
+  },
+  "hero": {
+    "title": "あなたの*指先でのADB",
+    "lede": "この携帯電話または他のAndroidデバイスでシェル、ADB、およびfastbootコマンドを実行します。 ミラースクリーン、ログ、フラッシュパーティションを読み取り、ファイルを直接ポケットから移動します。",
+    "downloadApk": "APK をダウンロード",
+    "viewSource": "ソースを表示",
+    "facts": "Free and open source · GPL-3.0 · Android 9以降"
+  },
+  "numbers": {
+    "sectionAria": "プロジェクト番号",
+    "stars": "GitHub stars",
+    "downloads": "GitHub でダウンロード",
+    "contributors": "貢献者",
+    "languages": "言語",
+    "compactThousand": "{n}k",
+    "compactMillion": "{n}M"
+  },
+  "home": {
+    "title": "すべてが家で始まる。",
+    "lede": "アプリは、すべての方法で1つの画面上で開きます. ここでは、その画面です, カードごとのカード.",
+    "groups": {
+      "adb": "ADB",
+      "fastboot": "Fastboot & Recovery",
+      "utilities": "ユーティリティ"
+    },
+    "chips": {
+      "thisDevice": "このデバイス",
+      "otherDevice": "その他のデバイス"
+    },
+    "cards": {
+      "localAdb": {
+        "title": "ローカル ADB",
+        "status": "静、根、または基本シェル",
+        "body": "この携帯電話のコマンドです。 Shizukuは起動時にウォームアップするので、最初のコマンドが即座に始まります。rootは`su`を通過し、基本シェルは全く必要ありません。"
+      },
+      "otgAdb": {
+        "title": "OTG 経由のADB",
+        "status": "ルートやシズクは必要ありません",
+        "body": "OTG アダプターを使用して別の Android デバイスを接続します。シェル、ファイル、logcat、ミラーリング、fastboot および sideload すべてのケーブルを介して実行します。"
+      },
+      "wirelessAdb": {
+        "title": "ワイヤレスデバッグ経由のADB",
+        "body": "通知にコードを入力して、この携帯電話を自分自身とペアリングします。 または、Wi-Fi上の別のデバイスをQRコードまたは6桁のコードとペアリングしてください。 Android 11以降。保存されたデバイスは1回のタップで再接続され、`tcpip`、`reboot`、`remount`のような実際の動詞`adb`も動作します。",
+        "pairingGuide": "Pairing guide",
+        "getStarted": "始めよう"
+      },
+      "fastboot": {
+        "title": "Fastboot",
+        "status": "v8の新機能",
+        "body": "フラッシュパーティション、変数の読み取り、ユーザーデータの消去、システムへの再起動、ブートローダー、リカバリまたはfastbootd。"
+      },
+      "sideload": {
+        "title": "ADB Sideload",
+        "status": "v8の新機能",
+        "body": "リカバリ中のデバイスにOTA ZIPを送信します。他のアプリを使用している間は進捗状況は通知されたままです。"
+      },
+      "logcat": {
+        "title": "Logcat",
+        "status": "v8の新機能",
+        "body": "パッケージ、タグ、PID、レベルで積み上げられたフィルタープロファイルで、この携帯電話または別のデバイスからライブログを記録します。"
+      },
+      "agent": {
+        "title": "ADB エージェント",
+        "status": "v8 · GitHub ビルドの新機能",
+        "body": "簡単な言葉で尋ねます。診断を読み込み、コマンドを実行し、それぞれが承認を待っています。"
+      }
+    }
+  },
+  "tour": {
+    "title": "実際の仕事のために作られました。",
+    "lede": "v8プレリリースの4つの画面。1つを選択。",
+    "tablistAria": "機能画面",
+    "shell": {
+      "tab": "シェル",
+      "headline": "ADBを知っている端末。",
+      "body": "`logcat` と `top` に連続して出力されます。プロセスを停止する中断ボタンと、入力中にコマンド、パッケージ名、パーミッションを提案します。",
+      "p1": "検索、保存、出力の共有",
+      "p2": "ブックマークと履歴",
+      "p3": "エラーが独自の色で印刷されます",
+      "alt": "シェルスクリーンにダンプサイズ・バッテリーの出力が表示され、ShizukuモードチップとAIボタンがコマンドフィールドの横にあります。"
+    },
+    "mirror": {
+      "tab": "ミラー",
+      "headline": "それを見て、触れてください。",
+      "body": "USBまたはWi-Fi経由で別のデバイスをミラーリングし、マルチタッチで制御します。 タップ、スワイプ、ピンチはまっすぐに通過し、フルスクリーンは手の届く範囲内にフローティングコントロールを保持します。",
+      "p1": "電源、ボリューム、スクリーンショットキー",
+      "p2": "没入型全画面",
+      "p3": "scrcpy 4.1 上に構築された",
+      "alt": "OTG上でPixel 7 Proを操作するミラー画面、ナビゲーションとハードウェアキーバーを下に表示する"
+    },
+    "logcat": {
+      "tab": "Logcat",
+      "headline": "読むことができるログ。",
+      "body": "アプリを切り替えたときに続くフォアグラウンドサービスで logcat をストリーミングします。 カラーバーは各レベルをマークし、フィルタープロファイルスタック:1つのアプリを含み、ノイズの多いものを除外します。",
+      "p1": "パッケージ、タグ、PID、TID でフィルター",
+      "p2": "一時停止、再開、検索",
+      "p3": "このデバイスまたは別のデバイス",
+      "alt": "この端末や他の端末のレベルとタブで色分けされた行をログに記録します"
+    },
+    "fastboot": {
+      "tab": "Fastboot",
+      "headline": "ラップトップのないファストブート。",
+      "body": "ブートローダーモードでデバイスを接続し、コードネーム、スロット、ロック状態を確認します。 スライドを使ってフラッシュし、変数の読み取り、データのワイプ、生のコマンドをコンソールにドロップします。",
+      "p1": "パーティションをフラッシュする",
+      "p2": "データの消去、変数の取得",
+      "p3": "任意のモードで再起動",
+      "alt": "接続されたデバイス、ロック解除ステータスとフラッシュ、変数の取得、データの消去、再起動オプションのタイルを表示する Fastboot ダッシュボード。"
+    }
+  },
+  "more": {
+    "title": "そして、もっとたくさん。",
+    "qs": {
+      "title": "クイック設定タイル",
+      "body": "Shizukuまたはルートを介してコマンドを実行するタイルは最大10個までです。それを試して、タイルを追加し、それをタップします。",
+      "viewAria": "タイルのデモ表示",
+      "tilesTab": "タイル",
+      "logsTab": "ログ"
+    },
+    "files": {
+      "title": "ファイルブラウザー",
+      "body": "実際のADB同期転送でWi-FiまたはOTGをプッシュアンドプルします。複数選択、コピー、カット、名前変更、競合時の変更を決定します。"
+    },
+    "backup": {
+      "title": "スケジュールされたバックアップ",
+      "body": "設定, コマンド, ブックマークとタイル, 暗号化されたファイルまたはGoogleドライブへ. 毎日, 毎週または毎月."
+    },
+    "lang": {
+      "title": "16 言語",
+      "foot": "Crowdin で翻訳され、アプリ内で切り替えることができます。"
+    }
+  },
+  "qsDemo": {
+    "presets": {
+      "caffeine": "Caffeine",
+      "fastAnimations": "高速アニメーション",
+      "darkMode": "ダークモード",
+      "adbWifi": "Wi-Fi経由のADB",
+      "showTaps": "タップを表示",
+      "layoutBounds": "レイアウト範囲"
+    },
+    "on": "オン",
+    "off": "オフ",
+    "slotLabel": "タイル {n}",
+    "addSlotAria": "タイル {n} を追加",
+    "totalExecutions": "合計実行数",
+    "successRate": "成功率",
+    "recentActivity": "最近のアクティビティ",
+    "filter": "フィルター",
+    "success": "成功",
+    "failed": "失敗しました",
+    "errorPrefix": "エラー: {message}",
+    "shizukuNotRunning": "しずくは走っていません",
+    "longAgo": "ずっと前"
+  },
+  "yours": {
+    "title": "それをあなたのものにしなさい。",
+    "lede": "壁紙からの素材、または9パレットスタイルの20のシードカラーのいずれか。 シードを選択すると、このページがアプリのやり方をリテーマします。",
+    "seedsAria": "アプリから色をシードする",
+    "seedAria": "シードの色 {n}",
+    "facts": "OLED · 39 フォントのハイコントラスト暗い、または独自の· 色スキームをインポートすることができます。"
+  },
+  "download": {
+    "title": "AShell Youを手に入れましょう。",
+    "latestStable": "最新の安定版",
+    "githubTitle": "GitHub リリース",
+    "githubBody": "ADB AgentとGoogle Driveのバックアップを含むフルビルド。ミラー、logcat、fastboot、サイドロードの土地でv8プレリリース。",
+    "downloadApk": "APK をダウンロード",
+    "allReleases": "すべてのリリース",
+    "fdroidTitle": "F-Droid",
+    "fdroidBody": "F-Droidによってソースから構築され、署名されました。AIモジュールとGoogleドライブのバックアップなしで出荷されます。",
+    "openFdroid": "Open F-Droid",
+    "izzyTitle": "IzzyOnDroid",
+    "izzyBody": "IzzyOnDroidリポジトリでF-Droidクライアントを通じて更新が追加されました。",
+    "openIzzy": "IzzyOnDroidを開く",
+    "needTitle": "必要なもの",
+    "needBody": "Android 9以降。ご自身の携帯電話でコマンドを実行するには、Shizuku、root、ワイヤレスデバッグを使用してください。 別のデバイスの場合、お使いの携帯電話は余分なものは必要ありません:単にターゲット上のUSBまたは無線デバッグを有効にします。",
+    "wikiLink": "Wikiのセットアップガイド",
+    "warnTitle": "コマンドを最初に知ってください",
+    "warnBody": "aShell 実際のコマンドを実行します。消去されたパーティションは消去されたままです。ADBとLinuxコマンドの基本的な知識が期待されます。"
+  },
+  "community": {
+    "title": "オープンに建てられました。",
+    "reportIssue": "問題を報告",
+    "translateCrowdin": "Crowdin で翻訳",
+    "telegram": "Telegram",
+    "support": "サポート",
+    "buyMeACoffee": "私にコーヒーを買う"
+  },
+  "footer": {
+    "backToTopAria": "先頭に戻る: aShell You",
+    "linksAria": "フッター",
+    "github": "GitHub",
+    "wiki": "Wiki",
+    "support": "サポート",
+    "privacy": "プライバシー",
+    "terms": "利用規約",
+    "license": "GPL-3.0",
+    "credit": "{author} · {email} によって設計、開発されました"
+  }
+}

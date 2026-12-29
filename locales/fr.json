@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "title": "aShell Vous · ADB, shell et fastboot sur Android, pas de PC nécessaire",
+    "description": "Exécutez des commandes ADB, shell et fastboot sur Android avec Shizuku, root, Wi-Fi ou USB OTG. Écrans miroirs, lire les partitions logcat et flash. Libre et open source.",
+    "ogTitle": "aShell Vous · ADB à portée de main",
+    "ogDescription": "Shell, ADB et fastboot pour Android. Écrans miroirs, lire logcat, Flash partitions et déplacer des fichiers sur Shizuku, root, Wi-Fi ou USB OTG. Libre et open source.",
+    "ogImageAlt": "aShell You: ADB à portée de main. L'écran d'accueil de l'application à côté du titre.",
+    "appSubCategory": "Outil de débogage Android",
+    "operatingSystem": "Android 9.0 ou supérieur"
+  },
+  "schema": {
+    "features": {
+      "localAndWirelessAdb": "Exécutez des commandes ADB et shell avec Shizuku, root, shell basique ou débogage sans fil",
+      "remoteControl": "Contrôler d'autres appareils Android via Wi-Fi ou USB OTG",
+      "mirroring": "Miroir et contrôle de l'écran basé sur scrcpy",
+      "logcat": "Visionneuse logcat avec profils de filtres",
+      "fastboot": "Fastboot flashe, efface et redémarre via USB OTG",
+      "sideload": "ADB sideload des paquets OTA",
+      "fileBrowser": "Navigateur de fichiers ADB avec push and pull",
+      "quickTiles": "Tuiles des paramètres rapides qui exécutent des commandes",
+      "aiAgent": "Assistant IA qui exécute des commandes avec approbation (GitHub build)",
+      "materialYou": "Matériau que vous thème avec 20 couleurs de graines"
+    }
+  },
+  "nav": {
+    "skip": "Passer au contenu",
+    "brandAria": "AShell que vous êtes à la maison",
+    "primaryAria": "Primaire",
+    "features": "Fonctionnalités",
+    "tour": "Visite",
+    "download": "Télécharger",
+    "githubAria": "aShell Vous sur GitHub"
+  },
+  "langSwitcher": {
+    "buttonAria": "Changer de langue",
+    "menuAria": "Langues disponibles",
+    "translateCta": "Traduire sur Crowdin",
+    "promptText": "Cette page est disponible en {language}.",
+    "promptSwitch": "Commuter",
+    "promptDismiss": "Rejeter la suggestion de langue"
+  },
+  "hero": {
+    "title": "ADB à votre *bout de doigts*.",
+    "lede": "Exécutez les commandes shell, ADB et fastboot sur ce téléphone ou tout autre appareil Android. Écrans miroirs, lecture des logs, partitions flash et déplacement des fichiers, directement depuis votre poche.",
+    "downloadApk": "Télécharger l'APK",
+    "viewSource": "Voir la source",
+    "facts": "Libre et open source · GPL-3.0 · Android 9 et plus récent"
+  },
+  "numbers": {
+    "sectionAria": "Numéros de projet",
+    "stars": "GitHub stars",
+    "downloads": "Téléchargements sur GitHub",
+    "contributors": "Contributeurs",
+    "languages": "Langues",
+    "compactThousand": "{n}Ko",
+    "compactMillion": "{n} M"
+  },
+  "home": {
+    "title": "Tout commence à la maison.",
+    "lede": "L'application s'ouvre sur un seul écran avec toutes les directions. Voici cet écran, carte par carte.",
+    "groups": {
+      "adb": "ADB",
+      "fastboot": "Fastboot & Recovery",
+      "utilities": "Utilitaires"
+    },
+    "chips": {
+      "thisDevice": "Cet appareil",
+      "otherDevice": "Autre appareil"
+    },
+    "cards": {
+      "localAdb": {
+        "title": "ADB local",
+        "status": "Shizuku, shell racine ou shell basique",
+        "body": "Commandes sur ce téléphone. Shizuku se réchauffe au lancement, donc la première commande démarre instantanément, root passe à travers `su`, et le shell basique n'a besoin de rien."
+      },
+      "otgAdb": {
+        "title": "ADB via OTG",
+        "status": "Aucune racine ou Shizuku nécessaire",
+        "body": "Branchez un autre appareil Android dans le vôtre avec un adaptateur OTG. Shell, fichiers, logcat, miroir, fastboot et sideload fonctionnent sur le câble."
+      },
+      "wirelessAdb": {
+        "title": "ADB via débogage sans fil",
+        "body": "Associer ce téléphone avec lui-même en tapant le code dans une notification, ou associez un autre appareil sur votre Wi-Fi avec un code QR ou un code à six chiffres. Android 11 et plus récent. Les appareils enregistrés se reconnectent en un seul clic, et de vrais verbes `adb` comme `tcpip`, `reboot` et `remount` fonctionnent aussi.",
+        "pairingGuide": "Pairing guide",
+        "getStarted": "Commencer"
+      },
+      "fastboot": {
+        "title": "Fastboot",
+        "status": "Nouveau dans la v8",
+        "body": "Flasher des partitions, lire des variables, effacer les données utilisateur et redémarrer sur le système, le chargeur de démarrage, recovery ou fastbootd."
+      },
+      "sideload": {
+        "title": "Sideload ADB",
+        "status": "Nouveau dans la v8",
+        "body": "Envoyer un ZIP OTA à un appareil en cours de récupération. La progression reste dans une notification pendant que vous utilisez d'autres applications."
+      },
+      "logcat": {
+        "title": "Logcat",
+        "status": "Nouveau dans la v8",
+        "body": "Journaux en direct depuis ce téléphone ou un autre, avec des profils de filtres empilés par paquet, balise, PID et niveau."
+      },
+      "agent": {
+        "title": "Agent ADB",
+        "status": "Nouveau dans la v8 · Version GitHub",
+        "body": "Demandez-en des mots simples. Il lit les diagnostics et exécute des commandes, chacune en attente d'approbation."
+      }
+    }
+  },
+  "tour": {
+    "title": "Conçu pour un travail réel.",
+    "lede": "Quatre images tirées de la pré-version v8.",
+    "tablistAria": "Écrans de fonctionnalités",
+    "shell": {
+      "tab": "Coquille",
+      "headline": "Un terminal qui connaît l'ADB.",
+      "body": "Sortie continue pour `logcat` et `top`, un bouton d'annulation qui arrête le processus, et des suggestions pour les commandes, les noms de paquets et les permissions pendant que vous tapez.",
+      "p1": "Recherchez, enregistrez et partagez la sortie",
+      "p2": "Favoris et historique",
+      "p3": "Erreurs d'impression dans leur propre couleur",
+      "alt": "Écran Shell montrant la sortie de la batterie de dumpsys, avec la puce de mode Shizuku et un bouton AI à côté du champ de commande"
+    },
+    "mirror": {
+      "tab": "Miroir",
+      "headline": "Voyez-la et touchez-la.",
+      "body": "Miroir un autre appareil via USB ou Wi-Fi et le contrôler avec multi-touches. Les touches, les balayages et les pincées passent tout droit et le plein écran garde un contrôle flottant à portée de main.",
+      "p1": "Touches d'alimentation, de volume et de capture d'écran",
+      "p2": "Plein écran immersif",
+      "p3": "Construit sur scrcpy 4.1",
+      "alt": "Écran miroir contrôlant un Pixel 7 Pro sur OTG, avec barres de navigation et boutons matériels ci-dessous"
+    },
+    "logcat": {
+      "tab": "Logcat",
+      "headline": "Journaux que vous pouvez lire.",
+      "body": "Stream logcat dans un service de premier plan qui continue à fonctionner lorsque vous changez d'application. Les barres de couleurs marquent chaque niveau, et les profils de filtres empilés : inclure une application, exclure les bruyants.",
+      "p1": "Filtrer par paquet, tag, PID ou TID",
+      "p2": "Pause, reprise et recherche",
+      "p3": "Cet appareil ou un autre",
+      "alt": "Écran logcat avec des lignes codées en couleur par niveau et onglets pour cet appareil et un autre appareil"
+    },
+    "fastboot": {
+      "tab": "Fastboot",
+      "headline": "Fastboot sans ordinateur portable.",
+      "body": "Branchez un périphérique en mode bootloader et voyez son nom de code, son emplacement et son état de verrouillage. Flash avec une diapositive pour confirmer, lire des variables, effacer des données ou déposer sur la console pour les commandes brutes.",
+      "p1": "Flasher n'importe quelle partition",
+      "p2": "Effacer les données, récupérer les variables",
+      "p3": "Redémarrer vers n'importe quel mode",
+      "alt": "Tableau de bord Fastboot montrant un périphérique connecté, le statut de déverrouillage et Flash, Obtenir des variables, Effacer les données et les tuiles d'options de redémarrage"
+    }
+  },
+  "more": {
+    "title": "Et bien plus encore.",
+    "qs": {
+      "title": "Tuiles des réglages rapides",
+      "body": "Jusqu'à dix tuiles, chacune exécutant une commande à travers Shizuku ou root. Essayez : ajoutez une tuile, puis tapotez-la.",
+      "viewAria": "Vue démo des tuiles",
+      "tilesTab": "Tuiles",
+      "logsTab": "Journaux"
+    },
+    "files": {
+      "title": "Navigateur de fichiers",
+      "body": "Push and pull over Wi-Fi or OTG with real ADB sync transfers. Multi-select, copy, cut, rename, and decide what happens on conflicts."
+    },
+    "backup": {
+      "title": "Sauvegardes planifiées",
+      "body": "Paramètres, commandes, signets et tuiles, vers un fichier chiffré ou Google Drive. Quotidien, hebdomadaire ou mensuel."
+    },
+    "lang": {
+      "title": "16 langues",
+      "foot": "Traduit par la communauté sur Crowdin et commutable dans l'application."
+    }
+  },
+  "qsDemo": {
+    "presets": {
+      "caffeine": "Caffeine",
+      "fastAnimations": "Animations rapides",
+      "darkMode": "Mode sombre",
+      "adbWifi": "ADB via Wi-Fi",
+      "showTaps": "Afficher les rotations",
+      "layoutBounds": "Limites de mise en page"
+    },
+    "on": "Activé",
+    "off": "Désactivé",
+    "slotLabel": "Mosaïque {n}",
+    "addSlotAria": "Ajouter une tuile {n}",
+    "totalExecutions": "Total des exécutions",
+    "successRate": "Taux de réussite",
+    "recentActivity": "Activité récente",
+    "filter": "Filtre",
+    "success": "Succès",
+    "failed": "Echoué",
+    "errorPrefix": "Erreur: {message}",
+    "shizukuNotRunning": "Shizuku n'est pas en cours d'exécution",
+    "longAgo": "Il y a longtemps"
+  },
+  "yours": {
+    "title": "Faites-le vôtre.",
+    "lede": "Material You from your wallpaper, or one of 20 seed colors across nine palpales. Choisissez une graine et cette page redéfinit elle-même la façon dont l'appli fonctionne.",
+    "seedsAria": "Couleurs de graine de l'application",
+    "seedAria": "Couleur des graines {n}",
+    "facts": "Sombre contraste élevé pour OLED · 39 polices, ou importer vos propres modèles de couleurs · Vous pouvez exporter et partager"
+  },
+  "download": {
+    "title": "Attrapez un Shell Toi.",
+    "latestStable": "Dernière version stable",
+    "githubTitle": "Versions GitHub",
+    "githubBody": "The full build, including the ADB Agent and Google Drive backup, v8 pre-releases with mirror, logcat, fastboot and sideload land first.",
+    "downloadApk": "Télécharger l'APK",
+    "allReleases": "Toutes les versions",
+    "fdroidTitle": "F-Droid",
+    "fdroidBody": "Construit et signé par F-Droid à partir de la source. Existe sans le module AI et la sauvegarde de Google Drive.",
+    "openFdroid": "Open F-Droid",
+    "izzyTitle": "IzzyOnDroid",
+    "izzyBody": "Mises à jour via n'importe quel client F-Droid avec le dépôt IzzyOnDroid ajouté.",
+    "openIzzy": "Ouvrir IzzyOnDroid",
+    "needTitle": "Ce dont vous avez besoin",
+    "needBody": "Android 9 ou plus récent. Pour les commandes sur votre propre téléphone, utilisez Shizuku, le débogage root ou sans fil. Pour un autre appareil, votre téléphone n'a rien de plus : il suffit d'activer le débogage USB ou sans fil sur la cible.",
+    "wikiLink": "Guides d'installation sur le wiki",
+    "warnTitle": "Connaître d'abord la commande",
+    "warnBody": "aShell Vous exécutez de vraies commandes avec des permissions réelles. Une partition effacée reste effacée. La connaissance de base des commandes ADB et Linux est attendue."
+  },
+  "community": {
+    "title": "Construit en plein air.",
+    "reportIssue": "Signaler un problème",
+    "translateCrowdin": "Traduire sur Crowdin",
+    "telegram": "Télégramme",
+    "support": "Soutien",
+    "buyMeACoffee": "Achetez-moi un café"
+  },
+  "footer": {
+    "backToTopAria": "Retour vers le haut : aShell You",
+    "linksAria": "Pied de page",
+    "github": "GitHub",
+    "wiki": "Wiki",
+    "support": "Soutien",
+    "privacy": "Confidentialité",
+    "terms": "Conditions générales de vente",
+    "license": "GPL-3.0",
+    "credit": "Conçu et développé par {author} · {email}"
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "title": "aShell You · ADB, shell và fastboot trên Android, không cần PC",
+    "description": "Chạy các lệnh ADB, shell và fastboot trên Android với Shizuku, root, Wi-Fi hoặc USB OTG. Phản chiếu màn hình, đọc logcat và flash phân vùng. Miễn phí và mã nguồn mở.",
+    "ogTitle": "aShell You · ADB ngay trong tầm tay bạn",
+    "ogDescription": "Shell, ADB và fastboot cho Android. Phản chiếu màn hình, đọc logcat, flash phân vùng và di chuyển tệp qua Shizuku, root, Wi-Fi hoặc USB OTG. Miễn phí và mã nguồn mở.",
+    "ogImageAlt": "aShell You: ADB ngay trong tầm tay bạn. Màn hình chính của ứng dụng bên cạnh tiêu đề.",
+    "appSubCategory": "Công cụ gỡ lỗi Android",
+    "operatingSystem": "Android 9.0 trở lên"
+  },
+  "schema": {
+    "features": {
+      "localAndWirelessAdb": "Chạy các lệnh ADB và shell với Shizuku, root, shell cơ bản hoặc gỡ lỗi không dây",
+      "remoteControl": "Điều khiển các thiết bị Android khác qua Wi-Fi hoặc USB OTG",
+      "mirroring": "Phản chiếu và điều khiển màn hình dựa trên scrcpy",
+      "logcat": "Trình xem logcat với các cấu hình bộ lọc",
+      "fastboot": "Flash fastboot, xóa dữ liệu và khởi động lại qua USB OTG",
+      "sideload": "ADB sideload các gói OTA",
+      "fileBrowser": "Trình duyệt tệp ADB với tính năng đẩy và kéo tệp",
+      "quickTiles": "Ô Cài đặt nhanh chạy các lệnh",
+      "aiAgent": "Trợ lý AI chạy các lệnh với sự phê duyệt (bản dựng GitHub)",
+      "materialYou": "Giao diện Material You với 20 màu chủ đạo"
+    }
+  },
+  "nav": {
+    "skip": "Chuyển đến nội dung",
+    "brandAria": "Trang chủ aShell You",
+    "primaryAria": "Màu chính",
+    "features": "Tính năng",
+    "tour": "Giới thiệu",
+    "download": "Tải xuống",
+    "githubAria": "aShell You trên GitHub"
+  },
+  "langSwitcher": {
+    "buttonAria": "Thay đổi ngôn ngữ",
+    "menuAria": "Các ngôn ngữ khả dụng",
+    "translateCta": "Dịch trên Crowdin",
+    "promptText": "Trang này có sẵn bằng ngôn ngữ {language}.",
+    "promptSwitch": "Chuyển đổi",
+    "promptDismiss": "Bỏ qua gợi ý ngôn ngữ"
+  },
+  "hero": {
+    "title": "ADB ngay trong tầm tay *bạn.*",
+    "lede": "Chạy các lệnh shell, ADB và fastboot trên điện thoại này hoặc bất kỳ thiết bị Android nào khác. Phản chiếu màn hình, đọc nhật ký, flash phân vùng và di chuyển tệp, ngay từ túi của bạn.",
+    "downloadApk": "Tải xuống APK",
+    "viewSource": "Xem mã nguồn",
+    "facts": "Miễn phí và mã nguồn mở · GPL-3.0 · Android 9 trở lên"
+  },
+  "numbers": {
+    "sectionAria": "Số liệu dự án",
+    "stars": "Sao trên GitHub",
+    "downloads": "Lượt tải xuống trên GitHub",
+    "contributors": "Người đóng góp",
+    "languages": "Ngôn ngữ",
+    "compactThousand": "{n}k",
+    "compactMillion": "{n}M"
+  },
+  "home": {
+    "title": "Mọi thứ đều bắt đầu từ màn hình chính.",
+    "lede": "Ứng dụng mở ra trên một màn hình với mọi lối vào. Dưới đây là màn hình đó, từng thẻ một.",
+    "groups": {
+      "adb": "ADB",
+      "fastboot": "Fastboot & Khôi phục",
+      "utilities": "Tiện ích"
+    },
+    "chips": {
+      "thisDevice": "Thiết bị này",
+      "otherDevice": "Thiết bị khác"
+    },
+    "cards": {
+      "localAdb": {
+        "title": "ADB cục bộ",
+        "status": "Shizuku, root hoặc shell cơ bản",
+        "body": "Các lệnh trên điện thoại này. Shizuku khởi động trước khi mở ứng dụng để lệnh đầu tiên chạy ngay lập tức, root sử dụng lệnh `su`, và shell cơ bản không cần gì cả."
+      },
+      "otgAdb": {
+        "title": "ADB qua OTG",
+        "status": "Không cần root hoặc Shizuku",
+        "body": "Cắm thiết bị Android khác vào thiết bị của bạn bằng bộ chuyển đổi OTG. Shell, tệp, logcat, phản chiếu, fastboot và sideload đều chạy qua cáp."
+      },
+      "wirelessAdb": {
+        "title": "ADB qua Gỡ lỗi không dây",
+        "body": "Ghép nối điện thoại này với chính nó bằng cách nhập mã vào thông báo, hoặc ghép nối thiết bị khác trên Wi-Fi của bạn bằng mã QR hoặc mã sáu chữ số. Android 11 trở lên. Các thiết bị đã lưu kết nối lại chỉ với một lần nhấn, và các từ khóa `adb` thực tế như `tcpip`, `reboot` và `remount` cũng hoạt động.",
+        "pairingGuide": "Hướng dẫn ghép nối",
+        "getStarted": "Bắt đầu"
+      },
+      "fastboot": {
+        "title": "Fastboot",
+        "status": "Mới trong v8",
+        "body": "Flash phân vùng, đọc biến, xóa dữ liệu người dùng và khởi động lại vào hệ thống, bootloader, recovery hoặc fastbootd."
+      },
+      "sideload": {
+        "title": "ADB Sideload",
+        "status": "Mới trong v8",
+        "body": "Gửi tệp ZIP OTA đến thiết bị ở chế độ recovery. Tiến trình nằm trong thông báo trong khi bạn sử dụng các ứng dụng khác."
+      },
+      "logcat": {
+        "title": "Logcat",
+        "status": "Mới trong v8",
+        "body": "Nhật ký trực tiếp từ điện thoại này hoặc thiết bị khác, với các cấu hình bộ lọc xếp chồng theo gói, thẻ, PID và mức độ."
+      },
+      "agent": {
+        "title": "Trợ lý ADB",
+        "status": "Mới trong v8 · Bản dựng GitHub",
+        "body": "Hỏi bằng ngôn ngữ thông thường. Trợ lý này đọc dữ liệu chẩn đoán và chạy các lệnh, mỗi lệnh đều chờ sự chấp thuận của bạn."
+      }
+    }
+  },
+  "tour": {
+    "title": "Được xây dựng cho công việc thực tế.",
+    "lede": "Bốn màn hình từ bản phát hành trước v8. Chọn một cái.",
+    "tablistAria": "Màn hình tính năng",
+    "shell": {
+      "tab": "Shell",
+      "headline": "Một thiết bị đầu cuối biết ADB.",
+      "body": "Đầu ra liên tục cho `logcat` và `top`, nút Hủy để dừng quá trình, và các gợi ý về lệnh, tên gói và quyền trong khi bạn gõ.",
+      "p1": "Tìm kiếm, lưu và chia sẻ đầu ra",
+      "p2": "Dấu trang và lịch sử",
+      "p3": "Lỗi được in bằng màu riêng",
+      "alt": "Màn hình shell hiển thị đầu ra của dumpsys battery, với chip chế độ Shizuku và nút AI bên cạnh trường lệnh"
+    },
+    "mirror": {
+      "tab": "Phản chiếu",
+      "headline": "Xem và chạm vào nó.",
+      "body": "Phản chiếu thiết bị khác qua USB hoặc Wi-Fi và điều khiển thiết bị bằng đa chạm. Các thao tác chạm, vuốt và chụm được thực hiện trực tiếp, và chế độ toàn màn hình giữ một bảng điều khiển nổi trong tầm với.",
+      "p1": "Phím nguồn, âm lượng và chụp ảnh màn hình",
+      "p2": "Toàn màn hình đắm chìm",
+      "p3": "Dựa trên scrcpy 4.1",
+      "alt": "Màn hình phản chiếu điều khiển Pixel 7 Pro qua OTG, với các thanh điều hướng và phím phần cứng bên dưới"
+    },
+    "logcat": {
+      "tab": "Logcat",
+      "headline": "Nhật ký bạn có thể đọc.",
+      "body": "Truyền logcat trong dịch vụ nền trước tiếp tục chạy khi bạn chuyển ứng dụng. Các thanh màu đánh dấu từng cấp độ và các cấu hình bộ lọc xếp chồng: bao gồm một ứng dụng, loại bỏ các ứng dụng gây nhiễu.",
+      "p1": "Lọc theo gói, thẻ, PID hoặc TID",
+      "p2": "Tạm dừng, tiếp tục và tìm kiếm",
+      "p3": "Thiết bị này hoặc thiết bị khác",
+      "alt": "Màn hình logcat với các hàng được mã hóa màu theo cấp độ và các tab cho thiết bị này và thiết bị khác"
+    },
+    "fastboot": {
+      "tab": "Fastboot",
+      "headline": "Fastboot không cần máy tính xách tay.",
+      "body": "Cắm thiết bị ở chế độ bootloader và xem tên mã, phân vùng và trạng thái khóa. Flash bằng thao tác trượt để xác nhận, đọc các biến, xóa dữ liệu hoặc chuyển đến bảng điều khiển cho các lệnh thô.",
+      "p1": "Flash bất kỳ phân vùng nào",
+      "p2": "Xóa dữ liệu, nhận các biến",
+      "p3": "Khởi động lại vào bất kỳ chế độ nào",
+      "alt": "Bảng điều khiển fastboot hiển thị thiết bị đã kết nối, trạng thái mở khóa và các ô tùy chọn Flash, Lấy biến, Xóa dữ liệu và Khởi động lại"
+    }
+  },
+  "more": {
+    "title": "Và nhiều tính năng khác nữa.",
+    "qs": {
+      "title": "Ô Cài đặt nhanh",
+      "body": "Tối đa mười ô, mỗi ô chạy một lệnh thông qua Shizuku hoặc root. Hãy thử: thêm một ô, sau đó nhấn vào ô đó.",
+      "viewAria": "Chế độ xem demo ô",
+      "tilesTab": "Ô",
+      "logsTab": "Nhật ký"
+    },
+    "files": {
+      "title": "Trình quản lý tệp",
+      "body": "Đẩy và kéo qua Wi-Fi hoặc OTG với tính năng đồng bộ truyền ADB thực tế. Chọn nhiều mục, sao chép, cắt, đổi tên và quyết định việc cần làm khi có xung đột."
+    },
+    "backup": {
+      "title": "Sao lưu theo lịch trình",
+      "body": "Cài đặt, lệnh, dấu trang và ô, vào tệp được mã hóa hoặc Google Drive. Hàng ngày, hàng tuần hoặc hàng tháng."
+    },
+    "lang": {
+      "title": "16 ngôn ngữ",
+      "foot": "Được dịch bởi cộng đồng trên Crowdin và có thể chuyển đổi trong ứng dụng."
+    }
+  },
+  "qsDemo": {
+    "presets": {
+      "caffeine": "Caffeine",
+      "fastAnimations": "Hiệu ứng động nhanh",
+      "darkMode": "Giao diện tối",
+      "adbWifi": "ADB qua Wi-Fi",
+      "showTaps": "Hiển thị thao tác chạm",
+      "layoutBounds": "Giới hạn bố cục"
+    },
+    "on": "Bật",
+    "off": "Tắt",
+    "slotLabel": "Ô {n}",
+    "addSlotAria": "Thêm ô {n}",
+    "totalExecutions": "Tổng số lần thực thi",
+    "successRate": "Tỷ lệ thành công",
+    "recentActivity": "Hoạt động gần đây",
+    "filter": "Bộ lọc",
+    "success": "Thành công",
+    "failed": "Thất bại",
+    "errorPrefix": "Lỗi: {message}",
+    "shizukuNotRunning": "Shizuku chưa chạy",
+    "longAgo": "Đã lâu"
+  },
+  "yours": {
+    "title": "Làm cho nó mang dấu ấn của riêng bạn.",
+    "lede": "Material You từ hình nền của bạn, hoặc một trong 20 màu chủ đạo trên chín phong cách bảng màu. Chọn một màu chủ đạo và trang này sẽ tự động thay đổi chủ đề theo cách của ứng dụng.",
+    "seedsAria": "Màu chủ đạo từ ứng dụng",
+    "seedAria": "Màu chủ đạo {n}",
+    "facts": "Chế độ tối có độ tương phản cao cho màn hình OLED · 39 phông chữ, hoặc nhập phông chữ của riêng bạn · Các lược đồ màu bạn có thể xuất và chia sẻ"
+  },
+  "download": {
+    "title": "Nhận aShell You.",
+    "latestStable": "Bản ổn định mới nhất",
+    "githubTitle": "Bản phát hành trên GitHub",
+    "githubBody": "Bản dựng đầy đủ, bao gồm Trợ lý ADB và sao lưu Google Drive. Các bản phát hành trước v8 có tính năng phản chiếu, logcat, fastboot và sideload sẽ xuất hiện ở đây trước tiên.",
+    "downloadApk": "Tải xuống APK",
+    "allReleases": "Tất cả các phiên bản phát hành",
+    "fdroidTitle": "F-Droid",
+    "fdroidBody": "Được xây dựng và ký bởi F-Droid từ mã nguồn. Không bao gồm mô-đun AI và tính năng sao lưu Google Drive.",
+    "openFdroid": "Mở F-Droid",
+    "izzyTitle": "IzzyOnDroid",
+    "izzyBody": "Cập nhật thông qua bất kỳ ứng dụng khách F-Droid nào đã thêm kho lưu trữ IzzyOnDroid.",
+    "openIzzy": "Mở IzzyOnDroid",
+    "needTitle": "Những gì bạn cần",
+    "needBody": "Android 9 trở lên. Để chạy lệnh trên điện thoại của riêng bạn, hãy sử dụng Shizuku, root hoặc gỡ lỗi không dây. Đối với thiết bị khác, điện thoại của bạn không cần thêm gì cả: chỉ cần bật USB hoặc gỡ lỗi không dây trên thiết bị đích.",
+    "wikiLink": "Hướng dẫn thiết lập trên wiki",
+    "warnTitle": "Hiểu rõ lệnh trước khi chạy",
+    "warnBody": "aShell You chạy các lệnh thực tế với các quyền thực tế. Phân vùng đã xóa sẽ vẫn bị xóa. Bạn cần có kiến thức cơ bản về ADB và các lệnh Linux."
+  },
+  "community": {
+    "title": "Được phát triển công khai.",
+    "reportIssue": "Báo cáo vấn đề",
+    "translateCrowdin": "Dịch trên Crowdin",
+    "telegram": "Telegram",
+    "support": "Hỗ trợ",
+    "buyMeACoffee": "Mua cho tôi một ly cà phê"
+  },
+  "footer": {
+    "backToTopAria": "Về đầu trang: aShell You",
+    "linksAria": "Chân trang",
+    "github": "GitHub",
+    "wiki": "Wiki",
+    "support": "Hỗ trợ",
+    "privacy": "Quyền riêng tư",
+    "terms": "Điều khoản",
+    "license": "GPL-3.0",
+    "credit": "Được thiết kế và phát triển bởi {author} · {email}"
+  }
+}
